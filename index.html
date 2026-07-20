@@ -426,16 +426,8 @@ body.locked{overflow:hidden;height:100vh}
     <div class="btn-group"><button class="btn btn-secondary" onclick="prevSection()">이전</button><button class="btn btn-primary" onclick="nextSection()">다음</button></div>
   </div>
 
-  <div class="section hidden" id="sec-b5" data-step="7" data-key="b5" data-owners="소싱, 경영관리(ESG)">
-    <div class="section-num">B5</div><div class="section-title">환경·포장 정보</div><div class="section-sub">탄소발자국, 포장재 · 포장재 문항은 EU 포장재 규정(PPWR) 대응 확인용으로, 재질·재활용성 데이터가 현재 어디서 관리되는지 파악하기 위한 것입니다</div>
-    <div class="rel-badge" id="rel-b5"></div>
-    <div class="skip-card" id="skip-b5"><div class="icon">⏭</div><div class="content"><div class="title">이 영역은 제 담당이 아닙니다</div><div class="sub">한 번 클릭으로 다음 섹션으로</div></div><button class="btn-skip" onclick="skipSection()">건너뛰기</button></div>
-    <div class="dcards" id="dc-b5"></div>
-    <div class="btn-group"><button class="btn btn-secondary" onclick="prevSection()">이전</button><button class="btn btn-primary" onclick="nextSection()">다음</button></div>
-  </div>
-
   <div class="section hidden" id="sec-b6" data-step="8" data-key="b6" data-owners="소싱">
-    <div class="section-num">B6</div><div class="section-title">수출국별 케어라벨 규정</div><div class="section-sub">국가별 세탁기호·소재 표기 검수 현황 · 모르셔도 괜찮습니다, 인지 여부 자체가 조사 목적입니다</div>
+    <div class="section-num">B5</div><div class="section-title">수출국별 케어라벨 규정</div><div class="section-sub">국가별 세탁기호·소재 표기 검수 현황 · 모르셔도 괜찮습니다, 인지 여부 자체가 조사 목적입니다</div>
     <div class="rel-badge" id="rel-b6"></div>
     <div class="skip-card" id="skip-b6"><div class="icon">⏭</div><div class="content"><div class="title">이 영역은 제 담당이 아닙니다</div><div class="sub">한 번 클릭으로 다음 섹션으로</div></div><button class="btn-skip" onclick="skipSection()">건너뛰기</button></div>
     <div class="dcards" id="dc-b6"></div>
@@ -443,7 +435,7 @@ body.locked{overflow:hidden;height:100vh}
   </div>
 
   <div class="section hidden" id="sec-b7" data-step="9" data-key="b7" data-owners="소싱">
-    <div class="section-num">B7</div><div class="section-title">협력사 관리</div><div class="section-sub">공장 정보·원산지·시험성적서 등 협력사 보유 데이터를 요청할 계약 근거가 있는지 확인합니다 · 근거가 없으면 수집 단계에서 병목이 생길 수 있어 미리 점검하는 문항입니다</div>
+    <div class="section-num">B6</div><div class="section-title">협력사 관리</div><div class="section-sub">공장 정보·원산지·시험성적서 등 협력사 보유 데이터를 요청할 계약 근거가 있는지 확인합니다 · 근거가 없으면 수집 단계에서 병목이 생길 수 있어 미리 점검하는 문항입니다</div>
     <div class="rel-badge" id="rel-b7"></div>
     <div class="skip-card" id="skip-b7"><div class="icon">⏭</div><div class="content"><div class="title">이 영역은 제 담당이 아닙니다</div><div class="sub">한 번 클릭으로 다음 섹션으로</div></div><button class="btn-skip" onclick="skipSection()">건너뛰기</button></div>
     <div class="dcards" id="dc-b7"></div>
@@ -486,8 +478,8 @@ body.locked{overflow:hidden;height:100vh}
       <input type="text" id="f-t1count" inputmode="numeric" placeholder="예: 8" style="max-width:220px" oninput="this.value=this.value.replace(/[^0-9]/g,'')">
     </div>
     <div class="field" data-q="sc1"><div class="field-label">Tier 1(봉제) 협력사의 명단·소재지·연락처를 즉시 확인할 수 있다 <button type="button" class="qtip" data-tip="Tier 1은 완제품을 봉제·생산하는 1차 협력공장을 뜻합니다.">?</button></div><div class="likert"></div><div class="likert-ends"><span>전혀 아님</span><span>매우 그러함</span></div></div>
-    <div class="field" data-q="sc2"><div class="field-label">Tier 2(원단·염색·가공) 협력사 정보를 파악하고 있다 <button type="button" class="qtip" data-tip="Tier 2는 원단 염색·후가공 등 2차 공정 업체를 뜻합니다.">?</button></div><div class="likert"></div><div class="likert-ends"><span>전혀 아님</span><span>매우 그러함</span></div></div>
-    <div class="field" data-q="sc3"><div class="field-label">Tier 3 이상(원사·원료) 협력사까지 추적 가능하다 <button type="button" class="qtip" data-tip="Tier 3 이상은 원단 제직·원사·원료 등 공급망 최상류 업체를 뜻합니다.">?</button></div><div class="likert"></div><div class="likert-ends"><span>전혀 아님</span><span>매우 그러함</span></div></div>
+    <div class="field" data-q="sc2"><div class="field-label">Tier 2(원단·염색·가공) 협력사 정보를 파악하고 있다 <button type="button" class="qtip" data-tip="Tier 2는 원단을 제직·편직하고 염색·후가공하는 소재 제조 업체를 뜻합니다.">?</button></div><div class="likert"></div><div class="likert-ends"><span>전혀 아님</span><span>매우 그러함</span></div></div>
+    <div class="field" data-q="sc3"><div class="field-label">Tier 3 이상(원사·원료) 협력사까지 추적 가능하다 <button type="button" class="qtip" data-tip="Tier 3 이상은 원사(방적)·원료 등 공급망 최상류 업체를 뜻합니다.">?</button></div><div class="likert"></div><div class="likert-ends"><span>전혀 아님</span><span>매우 그러함</span></div></div>
     <div class="field" data-q="sc4"><div class="field-label">협력사들은 우리가 요청하는 데이터를 잘 제공해 준다</div><div class="likert"></div><div class="likert-ends"><span>전혀 아님</span><span>매우 그러함</span></div></div>
     <div class="btn-group"><button class="btn btn-secondary" onclick="prevSection()">이전</button><button class="btn btn-primary" onclick="nextSection()">다음</button></div>
   </div>
@@ -580,8 +572,8 @@ body.locked{overflow:hidden;height:100vh}
       <div style="font-size:12px;color:var(--gray-600);line-height:1.8">
         <b style="color:var(--blue)">● 담당 영역</b> — 해당 부서가 데이터를 직접 만들거나 관리하는 영역입니다. 다른 부서가 답하면 부정확해지는 질문은 원천 부서에만 배정해, 응답 부담과 데이터 왜곡을 동시에 줄였습니다.<br>
         <b style="color:var(--gray-500)">★ 공통 영역</b> — 위험 인식(G)은 부서 간 인식 차이를 비교하는 것이 목적이라 모든 부서가 응답합니다.<br><br>
-        환경·포장(B5)은 소싱·경영관리(ESG) 양쪽에 열려 있으며, 포장재 문항은 EU 포장재 규정(PPWR) 대응 확인용입니다. 규모 문항(SKU 수·EU 수출 비중)은 응답 중복을 막기 위해 기획(MD)만 응답합니다.<br><br>
-        수출국 라벨 규정(B6)은 <b>"알고 있는지" 자체가 진단 지표</b>인 영역입니다. 모르는 항목은 "이번에 처음 알았음"을 선택하시면 되며, 그 응답 역시 중요한 진단 데이터로 활용됩니다.<br><br>
+        규모 문항(SKU 수·EU 수출 비중)은 응답 중복을 막기 위해 기획(MD)만 응답합니다.<br><br>
+        수출국 라벨 규정(B5)은 <b>"알고 있는지" 자체가 진단 지표</b>인 영역입니다. 모르는 항목은 "이번에 처음 알았음"을 선택하시면 되며, 그 응답 역시 중요한 진단 데이터로 활용됩니다.<br><br>
         IT 시스템 상세 환경은 설문이 아닌 별도 실무 협의에서 확인할 예정입니다.
       </div>
     </div>
@@ -634,17 +626,17 @@ async function checkCover(){
 (function(){var pw=document.getElementById('cover-pw');if(pw){pw.addEventListener('keydown',function(e){if(e.key==='Enter')checkCover()});setTimeout(function(){pw.focus()},300);}})();
 const TOTAL=20;let cur=1;
 const DEPT_RELEVANT={
-  '소싱':['b2','b3','b4','b5','b6','b7','d'],
+  '소싱':['b2','b3','b4','b6','b7','d'],
   '기획(MD)':['b1','b2'],
   '물류':['b9'],
   'IT':['c','e'],
   '보안':['b10'],
-  '경영관리(ESG)':['b5']
+  '경영관리(ESG)':[]
 };
 const SCALE_DEPTS=['기획(MD)'];
 const COMMON_KEYS=['g'];
-const ALL_KEYS=['b1','b2','b3','b4','b5','b6','b7','b9','b10','c','d','e','g'];
-const KEY_NAMES={b1:'제품 식별',b2:'소재 조성',b3:'공급망',b4:'케어·시험·인증',b5:'환경·포장',b6:'수출국 라벨 규정',b7:'협력사 관리',b9:'수출·통관',b10:'정보보안·개인정보',c:'데이터 거버넌스',d:'공급망 가시성',e:'프로세스 성숙도',g:'위험·우선순위'};
+const ALL_KEYS=['b1','b2','b3','b4','b6','b7','b9','b10','c','d','e','g'];
+const KEY_NAMES={b1:'제품 식별',b2:'소재 조성',b3:'공급망',b4:'케어·시험·인증',b6:'수출국 라벨 규정',b7:'협력사 관리',b9:'수출·통관',b10:'정보보안·개인정보',c:'데이터 거버넌스',d:'공급망 가시성',e:'프로세스 성숙도',g:'위험·우선순위'};
 let userDept='',relevantKeys=new Set();
 
 const LOC=["SAP","PLM","엑셀","이메일·개인 PC","협력사·외부기관","기타","모름"];
@@ -672,9 +664,9 @@ const DATA={
  ],
  b3:[
   {n:"Tier 1 봉제 공장명·소재지",t:"완제품을 봉제·생산하는 1차 협력공장입니다. DPP 제조 정보의 기본입니다.",d:[["파악 수준",["전 제품 공장 특정 가능","벤더까지만 파악(공장은 벤더 배정)","파악 안 됨","모름"]],["관리 위치",["시스템","엑셀","계약서·발주서로만","모름"]],["변경 반영",["공장 변경 즉시","시즌 단위 정리","갱신 안 됨","모름"]],["공개 민감도",SEN]]},
-  {n:"Tier 2 염색·가공 업체",t:"원단 염색·후가공 등 2차 공정 업체입니다. EU 규제가 점차 요구하는 정보입니다.",d:T2},
-  {n:"Tier 3 직물(원단) 업체",t:"원단을 제직(생산)하는 업체입니다.",d:T2},
-  {n:"Tier 4 원사·원료 업체",t:"원사·원면 등 공급망 최상류 원료 업체입니다.",d:T2},
+  {n:"Tier 2 원단 제조·가공 업체",t:"원단을 제직·편직하고 염색·후가공하는 소재 제조 업체입니다.",d:T2},
+  {n:"Tier 3 원사(방적) 업체",t:"원료를 방적하여 원사를 생산하는 업체입니다.",d:T2},
+  {n:"Tier 4 원료 업체",t:"원면·섬유 등 공급망 최상류 원료 업체입니다.",d:T2},
   {n:"업체 사업자번호·고유코드",t:"협력사의 사업자등록번호 또는 글로벌 업체 코드(DUNS 등)입니다. DPP에서 업체를 특정하는 데 쓰입니다.",d:[["보유",["전 업체","국내 업체만","없음","모름"]],["관리 위치",LOC]]},
   {n:"발주서·인보이스·선적서류",t:"PO, 인보이스, B/L 등 거래 증빙 서류입니다. 원산지·공급망 검증의 근거가 되며, 단가 정보가 포함되어 공개 범위 판단이 중요합니다.",d:[["보관",["전건 체계적 보관","부분 보관","담당자 개인 보관","모름"]],["형태",["시스템","폴더(스캔)","이메일·종이","모름"]],["공개 민감도",["단가 비공개 필수","단가 마스킹 시 활용 가능","판단 어려움"]]]}
  ],
@@ -684,12 +676,6 @@ const DATA={
   {n:"시험성적서 (혼용률·물성)",t:"KOTITI·FITI 등 시험기관이 발행하는 품질 시험 결과서입니다. DPP 데이터의 신뢰 등급을 높이는 핵심 증빙입니다.",d:[["확보 단위",["스타일(제품)별 확보","원단(소재)별 확보","일부만","없음·모름"]],["보관",ST],["제품 연결",["품번과 매칭 정리됨","필요할 때 수작업으로 찾음","연결 안 됨","모름"]],["유효기간",["만료 추적함","시즌마다 재발급","관리 안 함","모름"]]]},
   {n:"유해물질 시험 (REACH SVHC)",t:"EU 화학물질 규정(REACH)의 고위험 우려물질(SVHC) 시험입니다. EU 수출 시 확인 요구가 늘고 있습니다.",d:[["실시 현황",["정기 실시","바이어 요청 시만","실시 안 함","모름"]],["보관",ST]]},
   {n:"내구성 시험 (필링·인장강도)",t:"보풀(필링), 인장강도 등 내구성 품질 시험입니다. ESPR의 내구성 항목과 연결됩니다.",d:[["실시 현황",["전 스타일","신소재·일부만","실시 안 함","모름"]],["보관",ST]]}
- ],
- b5:[
-  {n:"제품별 탄소발자국 (PCF)",o:["경영관리(ESG)"],t:"제품 1개가 생산·유통되며 배출하는 온실가스량입니다. 현재는 자율 항목이나 EU가 단계적으로 요구할 전망입니다.",d:[["현황",["일부 제품 산정 경험","회사 단위만 산정(제품 단위 아님)","산정 안 함","모름"]],["기초 데이터",["에너지·용수 등 수집중","수집 안 함","모름"]]]},
-  {n:"Scope 3 배출 데이터",o:["경영관리(ESG)"],t:"회사가 직접 배출하지 않지만 공급망·물류 등에서 발생하는 간접 온실가스 배출입니다(ESG 공시 용어).",d:[["현황",["산정·보고중","준비중","안 함","모름"]],["담당",["ESG 전담 조직","담당자 겸직","없음","모름"]]]},
-  {n:"포장재 소재·중량",t:"폴리백·행택·박스 등 포장재의 재질과 무게입니다. EU 포장재 규정(PPWR) 대응의 기초 데이터입니다.",d:[["보유",["재질+중량 관리","재질만 파악","관리 안 함","모름"]],["관리 위치",["시스템","발주서·엑셀","모름"]]]},
-  {n:"포장재 재활용 가능 여부",t:"각 포장재가 재활용 가능한 재질인지에 대한 판단 정보입니다.",d:[["보유",["재질별 판단 정리됨","미정리","모름"]],["근거",["공급사 확인","자체 판단","없음"]]]}
  ],
  b6:[
   {n:"수출국별 라벨 검수 체계 (종합)",t:"케어라벨의 세탁기호·소재 명칭·언어는 수출국마다 기준이 다릅니다. 수출국 규정에 맞춰 라벨을 확인한 뒤 출고하는 체계가 있는지 묻습니다.",d:[["검수 체계",["수출국별 규정 검수 후 출고","바이어·벤더가 확인","국내 기준으로만 제작","검수 없음","모름"]],["담당 주체",["사내 전담(QC 등)","라벨 업체에 위임","시험기관 검토 의뢰","담당 불명확","모름"]],["문제 경험",["지적·반품·통관보류 경험 있음","없음","모름"]]]},
@@ -907,7 +893,7 @@ function buildSummary(){
   });
 
   let totalItems=0,answeredItems=0,sectionsAnswered=0;
-  ['b1','b2','b3','b4','b5','b6','b7','b9','b10'].forEach(id=>{
+  ['b1','b2','b3','b4','b6','b7','b9','b10'].forEach(id=>{
     let hasAny=false;
     document.querySelectorAll('#dc-'+id+' .dcard').forEach(card=>{
       if(card.style.display==='none')return;
@@ -930,9 +916,9 @@ function buildSummary(){
     }})();
   let html='<div class="sum-card"><div class="sum-card-title">A. 응답자 정보</div><div class="sum-row"><span class="sk">소속 / 성명</span><span class="sv">'+dept+' / '+name+'</span></div><div class="sum-row"><span class="sk">관여도</span><span class="sv">'+involve+'</span></div><div class="sum-row"><span class="sk">소통 부서</span><span class="sv">'+(access.length?access.join(', '):'—')+'</span></div>'+scaleRow+'</div>';
 
-  const tblNames={b1:'B1. 제품 식별',b2:'B2. 소재',b3:'B3. 공급망',b4:'B4. 케어·시험·인증',b5:'B5. 환경·포장',b6:'B6. 수출국 라벨 규정',b7:'B7. 협력사 관리',b9:'B9. 수출·통관',b10:'B10. 정보보안·개인정보'};
-  const tblSteps={b1:3,b2:4,b3:5,b4:6,b5:7,b6:8,b7:9,b9:11,b10:12};
-  ['b1','b2','b3','b4','b5','b6','b7','b9','b10'].forEach(id=>{
+  const tblNames={b1:'B1. 제품 식별',b2:'B2. 소재',b3:'B3. 공급망',b4:'B4. 케어·시험·인증',b6:'B5. 수출국 라벨 규정',b7:'B6. 협력사 관리',b9:'B9. 수출·통관',b10:'B10. 정보보안·개인정보'};
+  const tblSteps={b1:3,b2:4,b3:5,b4:6,b6:8,b7:9,b9:11,b10:12};
+  ['b1','b2','b3','b4','b6','b7','b9','b10'].forEach(id=>{
     const rows=[];
     document.querySelectorAll('#dc-'+id+' .dcard').forEach(card=>{
       if(card.style.display==='none')return;
@@ -986,8 +972,8 @@ function collectData(){
     }})();
   const own=(document.getElementById('f-owners').value||'').trim();
   if(own)L.push('· 데이터 담당자 메모: '+own);
-  const bNames={b1:'B1. 제품 식별',b2:'B2. 소재 조성',b3:'B3. 공급망',b4:'B4. 케어·시험·인증',b5:'B5. 환경·포장',b6:'B6. 수출국 라벨 규정',b7:'B7. 협력사 관리',b9:'B9. 수출·통관',b10:'B10. 정보보안·개인정보'};
-  ['b1','b2','b3','b4','b5','b6','b7','b9','b10'].forEach(id=>{
+  const bNames={b1:'B1. 제품 식별',b2:'B2. 소재 조성',b3:'B3. 공급망',b4:'B4. 케어·시험·인증',b6:'B5. 수출국 라벨 규정',b7:'B6. 협력사 관리',b9:'B9. 수출·통관',b10:'B10. 정보보안·개인정보'};
+  ['b1','b2','b3','b4','b6','b7','b9','b10'].forEach(id=>{
     const lines=[];
     document.querySelectorAll('#dc-'+id+' .dcard').forEach(card=>{
       if(card.style.display==='none')return;
@@ -1051,7 +1037,7 @@ function collectItems(){
     }})();
 
   // B1~B10 (담당 부서에 배정된 섹션만 · 표시된 카드의 모든 항목)
-  ['b1','b2','b3','b4','b5','b6','b7','b9','b10'].forEach(function(id){
+  ['b1','b2','b3','b4','b6','b7','b9','b10'].forEach(function(id){
     if(!relevantKeys.has(id))return;
     var section=KEY_NAMES[id]||id;
     document.querySelectorAll('#dc-'+id+' .dcard').forEach(function(card){

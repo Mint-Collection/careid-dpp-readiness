@@ -1,3 +1,4 @@
 apps-script/Code.gs
 resource/
 .DS_Store
+*.xlsx
