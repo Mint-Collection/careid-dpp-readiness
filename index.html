@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JUUN.J DPP Readiness 진단 · CARE ID</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/pretendard/1.3.9/static/pretendard.min.css" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --blue:#2563EB;--blue-mid:#1D4ED8;--blue-deep:#1E3A8A;--blue-light:#DBE7FF;--blue-pale:#EFF4FF;
+  --gray-50:#F8F9FC;--gray-100:#F1F3F8;--gray-200:#E6E9F2;--gray-300:#D3D8E5;
+  --gray-400:#A8B0C2;--gray-500:#828CA1;--gray-600:#5D6780;--gray-700:#49536B;
+  --gray-800:#2E3650;--gray-900:#171D31;
+  --green:#12A968;--green-light:#DDF5E9;--amber:#F59E0B;--red:#EF4056;--bg:#F6F7FB;
+  --radius:22px;--radius-sm:14px;--pill:999px;
+  --shadow:0 1px 2px rgba(23,29,49,.04),0 10px 30px rgba(23,29,49,.05);
+  --ring:0 0 0 4px rgba(37,99,235,.14);
+}
+body{font-family:'Pretendard',-apple-system,sans-serif;background:var(--bg);color:var(--gray-900);line-height:1.6;-webkit-font-smoothing:antialiased}
+.container{max-width:860px;margin:0 auto;padding:20px 16px 120px}
+
+/* ===== 헤더 (그라디언트 히어로) ===== */
+.header{position:relative;text-align:center;background:linear-gradient(165deg,#1E3FAE 0%,#2563EB 48%,#4F7DFF 100%);border-radius:28px;padding:138px 20px 100px;margin-top:10px;overflow:hidden;box-shadow:0 6px 18px rgba(29,78,216,.14)}
+.header::before{content:"";position:absolute;inset:0;background:radial-gradient(110% 85% at 50% -12%,rgba(255,255,255,.18),transparent 58%)}
+.hero-inner{position:relative;z-index:2}
+.header-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);color:#fff;font-size:11px;font-weight:700;letter-spacing:.05em;padding:7px 16px;border-radius:var(--pill);margin-bottom:18px;backdrop-filter:blur(6px)}
+.header-badge .pro{background:#fff;color:var(--blue);padding:2px 9px;border-radius:var(--pill);font-size:10px;font-weight:800;margin-left:4px}
+.hero-juunj{height:32px;width:auto;display:block;margin:2px auto 12px;filter:drop-shadow(0 3px 12px rgba(13,35,100,.3))}
+.header h1{font-size:26px;font-weight:800;margin-bottom:10px;letter-spacing:-.6px;color:#fff;text-shadow:0 2px 14px rgba(13,35,100,.25)}
+.header p{font-size:14.5px;color:rgba(255,255,255,.86);line-height:1.65}
+/* --- 부서별 데이터 수집 아이콘 타일 --- */
+.hero-tiles{position:absolute;inset:0;pointer-events:none;z-index:1}
+.htile{position:absolute;width:78px;height:78px;background:linear-gradient(180deg,#FDFEFF 0%,#EAF0FE 100%);border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;box-shadow:0 18px 34px rgba(11,30,90,.38),inset 0 1px 0 #fff;animation:tileFloat 5.5s ease-in-out infinite}
+.htile svg{width:27px;height:27px;flex-shrink:0}
+.htile .tl{font-size:9px;font-weight:800;color:var(--blue-deep);letter-spacing:.01em;line-height:1}
+@keyframes tileFloat{0%,100%{margin-top:0}50%{margin-top:-8px}}
+.t-qr{top:26px;left:calc(50% - 39px);transform:rotate(-3deg)}
+.t-pdf{top:54px;left:16%;transform:rotate(-9deg);animation-delay:.5s}
+.t-cert{top:54px;right:16%;transform:rotate(9deg);animation-delay:1s}
+.t-xls{top:158px;left:4%;transform:rotate(-12deg);animation-delay:1.5s}
+.t-care{top:158px;right:4%;transform:rotate(12deg);animation-delay:2s}
+.t-img{bottom:24px;left:8%;transform:rotate(-7deg);animation-delay:2.5s}
+.t-eu{bottom:24px;right:8%;transform:rotate(7deg);animation-delay:3s}
+.header-info{background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius);padding:22px 24px;margin-top:22px;box-shadow:var(--shadow);text-align:left;position:relative;z-index:2}
+.header-info li{font-size:14px;color:var(--gray-700);padding:4px 0 4px 16px;list-style:none;position:relative;line-height:1.65}
+.header-info li::before{content:"";position:absolute;left:0;top:13px;width:6px;height:6px;background:var(--blue);border-radius:50%}
+
+/* ===== 진행바 ===== */
+.progress-wrap{position:sticky;top:0;z-index:100;background:rgba(246,247,251,.86);padding:12px 0 8px;backdrop-filter:blur(12px)}
+.progress-bar{height:6px;background:var(--gray-200);border-radius:var(--pill);overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--blue),#4F7DFF);border-radius:var(--pill);transition:width .5s cubic-bezier(.4,0,.2,1);width:0%}
+.progress-text{display:flex;justify-content:space-between;margin-top:8px;font-size:12.5px;color:var(--gray-500);font-weight:600}
+
+/* ===== 섹션 카드 ===== */
+.section{background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius);padding:30px 28px;margin-top:16px;box-shadow:var(--shadow);opacity:0;transform:translateY(18px);animation:fadeUp .45s ease forwards}
+@keyframes fadeUp{to{opacity:1;transform:translateY(0)}}
+.section-num{display:inline-flex;align-items:center;justify-content:center;min-width:38px;height:38px;padding:0 10px;background:var(--blue-pale);color:var(--blue);font-size:13px;font-weight:800;border-radius:12px;margin-bottom:14px}
+.section-title{font-size:20px;font-weight:800;margin-bottom:4px;letter-spacing:-.4px}
+.section-sub{font-size:14px;color:var(--gray-500);margin-bottom:16px;font-weight:500}
+.section.hidden{display:none}
+.rel-badge{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;padding:6px 13px;border-radius:var(--pill);margin-bottom:16px}
+.rel-mine{background:var(--green-light);color:#0B7A4B}
+.rel-mine::before{content:"●";color:var(--green);font-size:9px}
+.rel-other{background:var(--gray-100);color:var(--gray-600)}
+.rel-common{background:var(--blue-pale);color:var(--blue)}
+
+/* ===== 건너뛰기 카드 ===== */
+.skip-card{background:var(--gray-50);border:1.5px dashed var(--gray-300);border-radius:16px;padding:16px 18px;margin-bottom:20px;display:flex;align-items:center;gap:14px}
+.skip-card .icon{width:42px;height:42px;background:#fff;border:1px solid var(--gray-200);color:var(--gray-500);border-radius:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:17px}
+.skip-card .content{flex:1}
+.skip-card .title{font-size:13.5px;font-weight:700;color:var(--gray-700);margin-bottom:2px}
+.skip-card .sub{font-size:12px;color:var(--gray-500)}
+.skip-card .btn-skip{background:#fff;border:1.5px solid var(--gray-200);color:var(--gray-700);padding:10px 18px;border-radius:var(--pill);font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .2s;flex-shrink:0}
+.skip-card .btn-skip:hover{background:var(--blue);color:#fff;border-color:var(--blue)}
+
+/* ===== 필드 ===== */
+.field{margin-bottom:26px}.field:last-child{margin-bottom:0}
+#scale-wrap .field:last-child{margin-bottom:26px}
+.field-label{font-size:15px;font-weight:700;color:var(--gray-800);margin-bottom:9px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.field-label .req{color:var(--red);font-size:12px}
+.field-hint{font-size:13px;color:var(--gray-500);margin-bottom:11px;line-height:1.5}
+select{width:100%;padding:14px 16px;border:1.5px solid var(--gray-200);border-radius:var(--radius-sm);font-size:15px;font-family:inherit;color:var(--gray-900);background:#fff;appearance:none;cursor:pointer;transition:all .2s}
+select:focus{outline:none;border-color:var(--blue);box-shadow:var(--ring)}
+input[type="text"],input[type="password"],textarea{width:100%;padding:14px 16px;border:1.5px solid var(--gray-200);border-radius:var(--radius-sm);font-size:15px;font-family:inherit;color:var(--gray-900);transition:all .2s;resize:none;background:#fff}
+input[type="text"]:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:var(--ring)}
+textarea{min-height:84px}
+input::placeholder,textarea::placeholder{color:var(--gray-400)}
+
+/* ===== 라디오·체크 pill ===== */
+.options{display:flex;flex-wrap:wrap;gap:8px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt label{display:block;padding:11px 18px;background:var(--gray-100);border:1.5px solid transparent;border-radius:var(--pill);font-size:14px;font-weight:600;color:var(--gray-700);cursor:pointer;transition:all .18s;user-select:none;line-height:1.2}
+.opt label:hover{background:var(--gray-200)}
+.opt input:checked+label{background:var(--blue);color:#fff;box-shadow:0 3px 10px rgba(37,99,235,.3)}
+.opt input:focus-visible+label{box-shadow:var(--ring)}
+
+/* ===== 리커트 ===== */
+.likert{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:10px}
+.lk{position:relative}
+.lk input{position:absolute;opacity:0;pointer-events:none}
+.lk label{display:flex;flex-direction:column;align-items:center;padding:15px 8px;background:var(--gray-50);border:1.5px solid var(--gray-200);border-radius:16px;cursor:pointer;transition:all .18s;height:100%}
+.lk label:hover{border-color:var(--gray-300);background:var(--gray-100)}
+.lk-num{font-size:20px;font-weight:800;color:var(--gray-400);margin-bottom:2px}
+.lk-txt{font-size:11px;font-weight:600;color:var(--gray-500);text-align:center;line-height:1.3}
+.lk input:checked+label{border-color:var(--blue);background:var(--blue-pale);box-shadow:0 0 0 1.5px var(--blue) inset}
+.lk input:checked+label .lk-num{color:var(--blue)}
+.lk input:checked+label .lk-txt{color:var(--blue)}
+.likert-ends{display:flex;justify-content:space-between;font-size:11px;color:var(--gray-500);margin-top:7px;font-weight:600}
+
+/* ===== 안내 토글 ===== */
+.toggle{margin-top:10px;border:1px solid var(--gray-200);border-radius:var(--radius-sm);overflow:hidden}
+.toggle-head{display:flex;align-items:center;justify-content:space-between;padding:13px 16px;cursor:pointer;font-size:13px;font-weight:600;color:var(--blue);background:var(--blue-pale);user-select:none}
+.toggle-head .arrow{transition:transform .3s;font-size:11px}
+.toggle-head.open .arrow{transform:rotate(180deg)}
+.toggle-body{display:none;padding:14px 16px;background:#fff;font-size:13px;color:var(--gray-700);line-height:1.7}
+.toggle-body.open{display:block}
+.toggle-body dt{font-weight:700;color:var(--gray-800);margin-top:8px}
+.toggle-body dt:first-child{margin-top:0}
+.toggle-body dd{margin-left:0;padding-left:12px;border-left:2px solid var(--blue-light);margin-bottom:4px}
+
+/* ===== 버튼 ===== */
+.btn-group{display:flex;gap:10px;margin-top:30px}
+.btn{flex:1;padding:16px;border:none;border-radius:var(--radius-sm);font-size:15.5px;font-weight:700;font-family:inherit;cursor:pointer;transition:all .2s}
+.btn-primary{background:var(--blue);color:#fff;box-shadow:0 4px 14px rgba(37,99,235,.28)}
+.btn-primary:hover{background:var(--blue-mid);transform:translateY(-1px);box-shadow:0 7px 20px rgba(37,99,235,.32)}
+.btn-secondary{background:#fff;color:var(--gray-700);border:1.5px solid var(--gray-200)}
+.btn-secondary:hover{background:var(--gray-50);border-color:var(--gray-300)}
+.btn-submit{background:var(--green);color:#fff;box-shadow:0 4px 14px rgba(18,169,104,.28)}
+.btn-submit:hover{background:#0E945B;transform:translateY(-1px)}
+.btn:active{transform:scale(.98)}
+
+/* ===== 라우팅 안내 ===== */
+.route-summary{background:var(--blue-pale);border-radius:18px;padding:22px;margin:20px 0}
+.route-summary-title{font-size:14px;font-weight:800;color:var(--blue-deep);margin-bottom:12px}
+.route-list{display:flex;flex-direction:column;gap:8px}
+.route-item{background:#fff;border-radius:14px;padding:13px 15px;display:flex;align-items:center;gap:11px;border:1px solid var(--blue-light)}
+.route-item .num{width:26px;height:26px;background:var(--blue);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;flex-shrink:0}
+.route-item .txt{flex:1;font-size:14px;font-weight:600;color:var(--gray-800)}
+.route-item .tag{font-size:11px;font-weight:700;padding:4px 10px;border-radius:var(--pill);background:var(--green-light);color:#0B7A4B}
+.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--gray-900);color:#fff;padding:14px 26px;border-radius:var(--pill);font-size:14px;font-weight:600;z-index:200;opacity:0;transition:all .4s cubic-bezier(.4,0,.2,1);pointer-events:none;box-shadow:0 10px 30px rgba(23,29,49,.3)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ===== 완료 화면 ===== */
+.complete{text-align:center;padding:60px 20px}
+.complete-icon{width:84px;height:84px;background:var(--blue-pale);border-radius:28px;display:flex;align-items:center;justify-content:center;margin:0 auto 24px}
+.complete-icon svg{width:40px;height:40px;color:var(--blue)}
+.complete h2{font-size:24px;font-weight:800;margin-bottom:8px;letter-spacing:-.4px}
+
+/* ===== (구) 표 스타일 잔존 호환 ===== */
+.data-table{width:100%;border-collapse:separate;border-spacing:0;margin-top:8px}
+.data-table thead th{background:var(--blue);color:#fff;font-size:12px;font-weight:700;padding:10px 8px;text-align:center}
+.data-table tbody td{padding:10px 8px;border-bottom:1px solid var(--gray-100);font-size:13px;text-align:center;vertical-align:middle}
+.comm-table{width:100%;border-collapse:separate;border-spacing:0;margin-top:8px}
+
+/* ===== 요약 ===== */
+.sum-card{background:var(--gray-50);border-radius:16px;padding:17px 19px;margin-bottom:12px;border:1px solid var(--gray-200)}
+.sum-card-title{font-size:13px;font-weight:800;color:var(--blue);margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.sum-card-title .edit-btn{margin-left:auto;font-size:12px;color:var(--gray-500);cursor:pointer;background:#fff;border:1px solid var(--gray-200);border-radius:var(--pill);padding:3px 12px;font-weight:600;transition:all .15s}
+.sum-card-title .edit-btn:hover{color:var(--blue);border-color:var(--blue-light);background:var(--blue-pale)}
+.sum-row{display:flex;justify-content:space-between;padding:5px 0;font-size:14px;border-bottom:1px solid var(--gray-100);gap:8px}
+.sum-row:last-child{border-bottom:none}
+.sum-row .sk{color:var(--gray-500);flex-shrink:0;width:35%}
+.sum-row .sv{color:var(--gray-900);font-weight:600;text-align:right;flex:1;word-break:break-all}
+.sum-stat{display:flex;gap:12px;margin-bottom:20px}
+.sum-stat-item{flex:1;background:#fff;border-radius:16px;padding:18px;text-align:center;border:1px solid var(--gray-200)}
+.sum-stat-num{font-size:23px;font-weight:800;color:var(--blue);letter-spacing:-.4px}
+.sum-stat-label{font-size:12px;color:var(--gray-500);margin-top:4px;font-weight:600}
+
+/* ===== 원탭 choice = pill 칩 ===== */
+.choice{display:flex;flex-wrap:wrap;gap:8px}
+.choice button{padding:9px 16px;background:var(--gray-100);border:1.5px solid transparent;border-radius:var(--pill);font-size:13px;font-weight:600;color:var(--gray-700);cursor:pointer;font-family:inherit;transition:all .18s;line-height:1.2}
+.choice button:hover{background:var(--gray-200)}
+.choice button.on{background:var(--blue);color:#fff;box-shadow:0 3px 10px rgba(37,99,235,.3)}
+.choice button:active{transform:scale(.96)}
+input.etc-input{flex:1 1 100%;width:100%;margin-top:8px;padding:10px 14px;font-size:13px;border-radius:12px}
+
+/* ===== 툴팁 ===== */
+.qtip{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;border-radius:50%;border:none;background:var(--gray-100);color:var(--gray-500);font-size:10px;font-weight:800;cursor:pointer;margin-left:6px;position:relative;font-family:inherit;padding:0;flex:none;line-height:1;vertical-align:2px;transition:all .15s}
+.qtip:hover{background:var(--blue-pale);color:var(--blue)}
+.qtip::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 9px);left:50%;transform:translateX(-50%);width:min(270px,74vw);background:#20263A;color:#fff;font-size:11.5px;font-weight:500;line-height:1.55;text-align:left;padding:11px 13px;border-radius:12px;opacity:0;visibility:hidden;transition:opacity .15s;z-index:80;pointer-events:none;white-space:normal;box-shadow:0 10px 30px rgba(23,29,49,.25)}
+.qtip::before{content:"";position:absolute;bottom:calc(100% + 4px);left:50%;transform:translateX(-50%);border:5px solid transparent;border-top-color:#20263A;opacity:0;visibility:hidden;transition:opacity .15s;z-index:80}
+.qtip:hover::after,.qtip:hover::before,.qtip.on::after,.qtip.on::before{opacity:1;visibility:visible}
+.field-label .qtip{vertical-align:1px}
+
+/* ===== 부서 선택 ===== */
+#f-dept.choice{gap:8px}
+#f-dept.choice button{padding:12px 19px;font-size:14px}
+
+/* ===== B 항목 카드 ===== */
+.dcards{margin-top:12px;display:flex;flex-direction:column;gap:12px}
+.dcard{border:1px solid var(--gray-200);border-radius:18px;padding:18px 20px;background:#fff;transition:border-color .2s}
+.dcard:hover{border-color:var(--gray-300)}
+.dc-name{font-size:14.5px;font-weight:700;color:var(--gray-800);margin-bottom:13px;display:flex;align-items:center}
+.dc-dim{display:grid;grid-template-columns:108px 1fr;column-gap:14px;align-items:start;margin-bottom:11px}
+.dc-dim:last-child{margin-bottom:0}
+.dc-label{font-size:12px;font-weight:700;color:var(--gray-500);padding-top:9px;line-height:1.35}
+
+/* ===== 소통 부서 ===== */
+.comm-list{display:flex;flex-direction:column;gap:4px;margin-top:8px}
+.comm-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 2px;border-bottom:1px solid var(--gray-100)}
+.comm-row:last-child{border-bottom:none}
+.comm-name{font-size:13px;font-weight:700;color:var(--gray-800);width:80px;flex-shrink:0}
+.comm-row .choice button{padding:7px 13px;font-size:12px}
+
+/* ===== 완료 버튼·푸터 ===== */
+.done-actions{display:flex;flex-direction:column;gap:10px;margin-top:28px;max-width:320px;margin-left:auto;margin-right:auto}
+.done-actions .btn{flex:none}
+.page-footer{text-align:center;padding:32px 16px 6px;margin-top:4px}
+.page-footer .pf-label{font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--gray-400);margin-bottom:7px}
+.page-footer .pf-main{font-size:14px;font-weight:700;color:var(--gray-700)}
+.page-footer .pf-contact{font-size:13px;margin-top:5px;color:var(--gray-500)}
+.page-footer a{color:var(--blue);text-decoration:none;font-weight:600}
+.page-footer a:hover{text-decoration:underline}
+
+/* ===== 모바일 ===== */
+/* ===== 커버 (잠금 랜딩) ===== */
+body.locked{overflow:hidden;height:100vh}
+.cover{position:fixed;inset:0;z-index:900;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#0B1A52 0%,#15309C 46%,#2350D6 100%);overflow:hidden;opacity:1;transition:opacity .6s ease}
+.cover.out{opacity:0;pointer-events:none}
+.cover::after{content:"";position:absolute;inset:0;background:radial-gradient(85% 52% at 50% 110%,rgba(96,140,255,.30),transparent 62%);animation:glowPulse 8s ease-in-out infinite}
+@keyframes glowPulse{0%,100%{opacity:.55}50%{opacity:1}}
+.cover-panels{position:absolute;inset:0;perspective:1150px;perspective-origin:50% 44%}
+.cpanel{position:absolute;top:50%;width:30vmin;height:66vmin;border-radius:10px;background:linear-gradient(180deg,rgba(255,255,255,.20) 0%,rgba(255,255,255,.06) 55%,rgba(255,255,255,.02) 100%);border:1.5px solid rgba(255,255,255,.22);box-shadow:0 34px 90px rgba(4,14,60,.35);animation:panelDrift 9s ease-in-out infinite alternate}
+@keyframes panelDrift{0%{margin-top:0;opacity:.75}100%{margin-top:-16px;opacity:1}}
+.cp1{left:2%;transform:translateY(-50%) rotateY(56deg)}
+.cp2{left:21%;transform:translateY(-50%) rotateY(56deg) scale(.8);animation-delay:1.4s}
+.cp3{right:21%;transform:translateY(-50%) rotateY(-56deg) scale(.8);animation-delay:2.8s}
+.cp4{right:2%;transform:translateY(-50%) rotateY(-56deg);animation-delay:4.2s}
+.cover-inner{position:relative;z-index:3;text-align:center;padding:0 24px;width:100%;max-width:420px}
+.cover-inner>*{opacity:0;animation:coverUp .7s cubic-bezier(.3,.7,.3,1) forwards}
+@keyframes coverUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.cover-logo{width:158px;height:auto;display:block;margin:0 auto 26px;filter:drop-shadow(0 6px 22px rgba(4,14,60,.45));animation-delay:.05s}
+.cover-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.24);color:#fff;font-size:10.5px;font-weight:700;letter-spacing:.14em;padding:6px 15px;border-radius:var(--pill);margin-bottom:16px;backdrop-filter:blur(6px);animation-delay:.15s}
+.cover h1{font-size:26px;font-weight:800;color:#fff;letter-spacing:-.5px;margin-bottom:8px;text-shadow:0 2px 16px rgba(4,14,60,.4);animation-delay:.25s}
+.cover .cover-sub{font-size:13.5px;color:rgba(255,255,255,.78);line-height:1.6;margin-bottom:28px;animation-delay:.35s}
+.cover-form{background:rgba(6,16,58,.38);border:1px solid rgba(255,255,255,.20);border-radius:20px;padding:22px 20px;backdrop-filter:blur(12px);box-shadow:0 20px 50px rgba(3,10,45,.4);animation-delay:.45s}
+.cover-form .cf-label{font-size:12.5px;font-weight:700;color:rgba(255,255,255,.92);margin-bottom:10px}
+#cover-pw{width:100%;padding:14px;border:1.5px solid rgba(255,255,255,.45);border-radius:14px;background:#fff;font-size:22px;font-weight:800;text-align:center;letter-spacing:.55em;text-indent:.55em;color:var(--blue-deep);font-family:inherit;box-shadow:0 6px 18px rgba(3,10,45,.3)}
+#cover-pw:focus{outline:none;border-color:#8FB0FF;box-shadow:0 0 0 4px rgba(120,160,255,.35)}
+#cover-pw.shake{animation:cshake .4s ease}
+@keyframes cshake{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.cover-btn{width:100%;margin-top:12px;padding:14px;border:none;border-radius:14px;background:linear-gradient(135deg,#2563EB,#4F7DFF);color:#fff;font-size:15px;font-weight:800;font-family:inherit;cursor:pointer;transition:all .2s;box-shadow:0 10px 26px rgba(20,50,160,.5)}
+.cover-btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.cover-err{font-size:12px;font-weight:700;color:#FFC9D1;margin-top:10px;visibility:hidden}
+.cover-note{font-size:11.5px;color:rgba(255,255,255,.62);margin-top:22px;line-height:1.6;animation-delay:.55s}
+.cover-note a{color:rgba(255,255,255,.92);font-weight:700;text-decoration:none}
+.cover-ver{font-size:10.5px;font-weight:700;letter-spacing:.14em;color:rgba(255,255,255,.45);margin-top:10px;animation-delay:.6s}
+@media(max-width:600px){.cp1,.cp4{display:none}.cp2{left:-8%}.cp3{right:-8%}.cover h1{font-size:22px}.cover-logo{width:134px}}
+
+@media(max-width:480px){
+  .container{padding:12px 12px 100px}
+  .header{padding:112px 16px 82px;border-radius:22px}
+  .header h1{font-size:19px}
+  .hero-juunj{height:26px;margin-bottom:10px}
+  .header p{font-size:13px}
+  .htile{width:56px;height:56px;border-radius:16px;gap:3px}
+  .htile svg{width:20px;height:20px}
+  .htile .tl{font-size:7.5px}
+  .t-qr{top:18px;left:calc(50% - 28px)}
+  .t-pdf{top:40px;left:7%}
+  .t-cert{top:40px;right:7%}
+  .t-xls,.t-care{display:none}
+  .t-img{bottom:16px;left:5%}
+  .t-eu{bottom:16px;right:5%}
+  .section{padding:22px 18px;border-radius:18px}
+  .options{gap:6px}
+  .opt label{padding:9px 14px;font-size:13px}
+  .likert{gap:5px}
+  .lk label{padding:11px 4px;border-radius:13px}
+  .lk-num{font-size:18px}
+  .lk-txt{font-size:10px}
+  .sum-stat{flex-wrap:wrap}
+  .skip-card{flex-direction:column;align-items:stretch;text-align:center}
+  .skip-card .btn-skip{width:100%}
+  .choice button{padding:8px 13px}
+  .dc-dim{grid-template-columns:1fr;row-gap:5px}
+  .dc-label{padding-top:0}
+  .comm-name{width:auto}
+  .dcard{padding:15px 15px;border-radius:15px}
+}
+</style>
+</head>
+<body class="locked">
+<div class="cover" id="cover">
+  <div class="cover-panels" aria-hidden="true">
+    <div class="cpanel cp1"></div>
+    <div class="cpanel cp2"></div>
+    <div class="cpanel cp3"></div>
+    <div class="cpanel cp4"></div>
+  </div>
+  <div class="cover-inner">
+    <img class="cover-logo" src="data:image/png;base64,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" alt="CARE ID">
+    <div class="cover-badge">DPP CONSULTING PROGRAM</div>
+    <h1>DPP Readiness 진단</h1>
+    <p class="cover-sub">DPP 도입 컨설팅 1단계 현황 진단<br>관계자 전용 페이지입니다</p>
+    <div class="cover-form">
+      <div class="cf-label">열람 비밀번호를 입력해 주세요</div>
+      <input type="password" id="cover-pw" maxlength="32" placeholder="비밀번호 입력" autocomplete="off">
+      <button type="button" class="cover-btn" onclick="checkCover()">입장하기</button>
+      <div class="cover-err" id="cover-err">비밀번호가 올바르지 않습니다</div>
+    </div>
+    <div class="cover-note">관계자 외 열람 제한 · 문의: CARE ID R&amp;D 부서 <a href="mailto:rnd@careid.center">rnd@careid.center</a></div>
+    <div class="cover-ver">CARE ID DPP READINESS PROGRAM · VER 1.2</div>
+  </div>
+</div>
+<div class="container">
+  <div class="header">
+    <div class="hero-tiles" aria-hidden="true">
+      <div class="htile t-qr"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="6.5" height="6.5" rx="1.4" stroke="#1D4ED8" stroke-width="1.7"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.4" stroke="#1D4ED8" stroke-width="1.7"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.4" stroke="#1D4ED8" stroke-width="1.7"/><path d="M13.5 13.5h2.6v2.6h-2.6zM17.4 17.4h2.6v2.6h-2.6zM13.5 20.2h1.4M20.2 13.5v1.4" stroke="#1D4ED8" stroke-width="1.7"/></svg><span class="tl">DPP QR</span></div>
+      <div class="htile t-pdf"><svg viewBox="0 0 24 24" fill="none"><path d="M6 3h8l4 4v14H6z" stroke="#2563EB" stroke-width="1.7" stroke-linejoin="round"/><path d="M14 3v4h4" stroke="#2563EB" stroke-width="1.7" stroke-linejoin="round"/><text x="12" y="17.5" text-anchor="middle" font-size="5.6" font-weight="800" fill="#1D4ED8" font-family="inherit">PDF</text></svg><span class="tl">PDF 서식</span></div>
+      <div class="htile t-cert"><svg viewBox="0 0 24 24" fill="none"><path d="M6 3h8l4 4v14H6z" stroke="#2563EB" stroke-width="1.7" stroke-linejoin="round"/><path d="M14 3v4h4" stroke="#2563EB" stroke-width="1.7"/><path d="M8.5 11.5h7M8.5 14.5h4.5" stroke="#A8B0C2" stroke-width="1.4" stroke-linecap="round"/><circle cx="15.6" cy="17" r="3.9" fill="#12A968"/><path d="M13.9 17l1.2 1.2 2.2-2.4" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="tl">시험성적서</span></div>
+      <div class="htile t-xls"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="2" stroke="#12A968" stroke-width="1.7"/><path d="M4 9.3h16M4 14.6h16M9.3 4v16M14.6 4v16" stroke="#12A968" stroke-width="1.3"/></svg><span class="tl">엑셀 데이터</span></div>
+      <div class="htile t-care"><svg viewBox="0 0 24 24" fill="none"><path d="M4.2 8l2.3 12h11L19.8 8" stroke="#2563EB" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.5 7.2c1.8-1.5 3.4-1.5 4.8 0s3.2 1.5 4.7 0 3.3-1.5 4.8 0 1.9 1 2.7.7" stroke="#2563EB" stroke-width="1.7" stroke-linecap="round"/><path d="M8.7 14c1.1-.9 2.2-.9 3.3 0s2.2.9 3.3 0" stroke="#4F7DFF" stroke-width="1.5" stroke-linecap="round"/></svg><span class="tl">케어라벨</span></div>
+      <div class="htile t-img"><svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5" stroke="#2563EB" stroke-width="1.7"/><circle cx="9" cy="9.8" r="1.8" fill="#4F7DFF"/><path d="M4.5 17.2l4.5-4 3.5 3 3-2.5 4 3.5" stroke="#2563EB" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="tl">제품 이미지</span></div>
+      <div class="htile t-eu"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="#1D4ED8" stroke-width="1.7"/><g fill="#F59E0B"><circle cx="12" cy="6.6" r="1"/><circle cx="16.7" cy="8.8" r="1"/><circle cx="17.4" cy="13.8" r="1"/><circle cx="14" cy="17.2" r="1"/><circle cx="10" cy="17.2" r="1"/><circle cx="6.6" cy="13.8" r="1"/><circle cx="7.3" cy="8.8" r="1"/></g></svg><span class="tl">EU · 통관</span></div>
+    </div>
+    <div class="hero-inner">
+      <div class="header-badge">SAMSUNG C&T × CARE ID <span class="pro">DPP CONSULTING</span></div>
+      <img class="hero-juunj" src="data:image/png;base64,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" alt="JUUN.J">
+      <h1>DPP Readiness 진단</h1>
+      <p>부서별로 흩어져 있는 제품 데이터의 현재 위치를 확인하는<br>DPP 도입 컨설팅의 첫 단계입니다</p>
+    </div>
+  </div>
+  <div class="header-info">
+    <li>본 진단은 CARE ID의 DPP 도입 컨설팅 프로세스 중 <b>1단계 현황 진단</b>으로 진행됩니다</li>
+    <li>응답 기한: <b>7월 22일(수) 14:00</b>, 소요 시간 5분~10분 (담당 영역에 따라 조정)</li>
+    <li>소속 부서를 선택하면 귀 부서와 관련된 항목만 안내되며, 무관한 문항은 표시되지 않습니다</li>
+    <li>응답 결과는 JUUN.J ID(DPP) 셋팅을 위한 자료와 갭 분석 리포트(8월)로 정리되며, 상세 내용은 중간보고(10월) 시 함께 보고됩니다</li>
+  </div>
+  <div class="header-info" style="margin-top:12px">
+    <div style="font-size:14px;font-weight:800;color:var(--blue-deep);margin-bottom:6px">DPP 필수 데이터 안내 (6종)</div>
+    <div style="font-size:14px;color:var(--gray-600);line-height:1.6;margin-bottom:14px">EU DPP(디지털 제품 여권)는 제품 하나에 아래 6가지 데이터를 담아 QR로 공개하는 제도입니다. 이번 진단의 모든 문항은 이 6가지 범위 안에서만 여쭙습니다.</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px">
+      <div style="background:var(--blue-pale);border-radius:12px;padding:11px 13px"><div style="font-size:12.5px;font-weight:800;color:var(--blue-deep)"><svg viewBox="0 0 24 24" fill="none" style="width:16px;height:16px;vertical-align:-3px;margin-right:5px"><path d="M4 4h7l9 9-7 7-9-9z" stroke="#1E3FAE" stroke-width="1.8" stroke-linejoin="round"/><circle cx="8.5" cy="8.5" r="1.5" fill="#2563EB"/></svg>제품 식별</div><div style="font-size:11.5px;color:var(--gray-600);margin-top:3px;line-height:1.5">품번·GTIN, 제품명, 카테고리</div></div>
+      <div style="background:var(--blue-pale);border-radius:12px;padding:11px 13px"><div style="font-size:12.5px;font-weight:800;color:var(--blue-deep)"><svg viewBox="0 0 24 24" fill="none" style="width:16px;height:16px;vertical-align:-3px;margin-right:5px"><path d="M12 3l8 4.5-8 4.5-8-4.5z" stroke="#1E3FAE" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 12.2l8 4.5 8-4.5M4 16.7l8 4.5 8-4.5" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>소재</div><div style="font-size:11.5px;color:var(--gray-600);margin-top:3px;line-height:1.5">조성 비율, 원산지, 재생 소재 비율</div></div>
+      <div style="background:var(--blue-pale);border-radius:12px;padding:11px 13px"><div style="font-size:12.5px;font-weight:800;color:var(--blue-deep)"><svg viewBox="0 0 24 24" fill="none" style="width:16px;height:16px;vertical-align:-3px;margin-right:5px"><path d="M3 20V9l5 3V9l5 3V7l8-3v16z" stroke="#1E3FAE" stroke-width="1.8" stroke-linejoin="round"/><path d="M15 13h2.5M15 16.5h2.5" stroke="#2563EB" stroke-width="1.6" stroke-linecap="round"/></svg>제조·공급망</div><div style="font-size:11.5px;color:var(--gray-600);margin-top:3px;line-height:1.5">Tier별 협력사, 생산 국가</div></div>
+      <div style="background:var(--blue-pale);border-radius:12px;padding:11px 13px"><div style="font-size:12.5px;font-weight:800;color:var(--blue-deep)"><svg viewBox="0 0 24 24" fill="none" style="width:16px;height:16px;vertical-align:-3px;margin-right:5px"><circle cx="12" cy="10" r="6" stroke="#1E3FAE" stroke-width="1.8"/><path d="M9.5 10l1.8 1.8 3.2-3.6" stroke="#12A968" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 15.5L7.5 21l4.5-2 4.5 2-1.5-5.5" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>시험·인증</div><div style="font-size:11.5px;color:var(--gray-600);margin-top:3px;line-height:1.5">시험성적서, 소재 인증서, 케어 방법</div></div>
+      <div style="background:var(--blue-pale);border-radius:12px;padding:11px 13px"><div style="font-size:12.5px;font-weight:800;color:var(--blue-deep)"><svg viewBox="0 0 24 24" fill="none" style="width:16px;height:16px;vertical-align:-3px;margin-right:5px"><path d="M20 12a8 8 0 1 1-3-6.2" stroke="#12A968" stroke-width="1.8" stroke-linecap="round"/><path d="M17 2.5l.4 3.6 3.6-.5" stroke="#12A968" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 8c2.5 1 3 4.5 0 8-3-3.5-2.5-7 0-8z" stroke="#1E3FAE" stroke-width="1.6" stroke-linejoin="round"/></svg>환경·순환</div><div style="font-size:11.5px;color:var(--gray-600);margin-top:3px;line-height:1.5">탄소발자국, 포장재, 수선·재활용</div></div>
+      <div style="background:var(--blue-pale);border-radius:12px;padding:11px 13px"><div style="font-size:12.5px;font-weight:800;color:var(--blue-deep)"><svg viewBox="0 0 24 24" fill="none" style="width:16px;height:16px;vertical-align:-3px;margin-right:5px"><circle cx="12" cy="12" r="8.5" stroke="#1E3FAE" stroke-width="1.8"/><path d="M3.5 12h17M12 3.5c2.6 2.4 2.6 14.6 0 17-2.6-2.4-2.6-14.6 0-17z" stroke="#2563EB" stroke-width="1.6"/></svg>유통</div><div style="font-size:11.5px;color:var(--gray-600);margin-top:3px;line-height:1.5">수출국·유통채널, 통관, EU 책임자</div></div>
+    </div>
+  </div>
+  <div style="text-align:right;margin:14px 0"><button type="button" class="btn btn-secondary" style="padding:9px 16px;font-size:12.5px" onclick="toggleMap(true)">📋 부서별 문항 매핑표</button></div>
+  <div class="progress-wrap">
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="progress-text"><span id="progressLabel">기본 정보</span><span id="progressPct">0%</span></div>
+  </div>
+
+  <div class="section" id="sec-a" data-step="1">
+    <div class="section-num">A</div>
+    <div class="section-title">응답자 정보</div>
+    <div class="section-sub">소속 부서를 선택하면 맞춤 설문이 안내됩니다</div>
+    <div class="field"><div class="field-label">소속 부서 <span class="req">필수</span></div>
+      <div class="field-hint">해당 부서를 한 번 눌러 선택해 주세요</div>
+      <div class="choice" id="f-dept"></div>
+      <input type="text" id="f-dept-etc" placeholder="부서명을 직접 입력해 주세요" style="display:none;margin-top:10px">
+    </div>
+    <div class="field"><div class="field-label">직급 / 성명 <span class="req">필수</span></div><input type="text" id="f-name" placeholder="예: 프로 / 홍길동"></div>
+    <div class="field"><div class="field-label">JUUN.J 브랜드 업무 관여도 <button type="button" class="qtip" data-tip="제품 데이터를 직접 입력·관리하는지, 검토·활용만 하는지 등 본인의 역할 수준을 묻습니다.">?</button></div>
+      <div class="options">
+        <div class="opt"><input type="radio" name="involve" id="inv1" value="전담"><label for="inv1">전담</label></div>
+        <div class="opt"><input type="radio" name="involve" id="inv2" value="겸임"><label for="inv2">겸임</label></div>
+        <div class="opt"><input type="radio" name="involve" id="inv3" value="간접 관여"><label for="inv3">간접 관여</label></div>
+        <div class="opt"><input type="radio" name="involve" id="inv4" value="관여 없음"><label for="inv4">관여 없음</label></div>
+      </div>
+    </div>
+    <div class="field"><div class="field-label">제품 데이터를 주고받는 주요 소통 부서 <button type="button" class="qtip" data-tip="상단 'DPP 필수 데이터(6종)'에 해당하는 제품 데이터를 주고받는 부서와 그 빈도입니다. 워킹그룹 구성에 참고되는 관계 데이터일 뿐, 선택해도 해당 부서의 문항이 나에게 추가되지 않습니다.">?</button></div>
+      <div class="field-hint">주고받는 부서의 빈도를 한 번 눌러 선택해 주세요 (해당 없으면 비워 두세요 · 다시 누르면 해제)<br><span style="color:var(--gray-400)">이 선택은 부서 간 협업 관계를 파악하기 위한 것으로, 선택한 부서의 문항이 추가되지는 않습니다.</span></div>
+      <div class="comm-list" id="comm-dept"></div>
+    </div>
+    <div class="field"><div class="field-label">현재 담당 업무 (간략히)</div><textarea id="f-task" placeholder="예: JUUN.J 원부자재 소싱"></textarea></div>
+    <div id="scale-wrap" style="display:none">
+    <div class="field"><div class="field-label">시즌당 운영 SKU 수 <span style="font-size:10.5px;font-weight:800;color:var(--blue);background:var(--blue-pale);padding:2px 8px;border-radius:5px;margin-left:4px;vertical-align:1px">기획(MD) 응답</span> <button type="button" class="qtip" data-tip="JUUN.J 브랜드 전체 기준, 한 시즌에 운영하는 SKU(컬러 단위) 규모입니다. CARE ID DPP도 컬러 단위 SKU 구조로 발급되며, DPP 적용 범위와 일정 산정의 기초가 됩니다. 대략적인 규모로 답해 주세요.">?</button></div>
+      <div class="choice" id="f-scale"></div>
+    </div>
+    <div class="field"><div class="field-label">EU 수출 SKU 비중 <span style="font-size:10.5px;font-weight:800;color:var(--blue);background:var(--blue-pale);padding:2px 8px;border-radius:5px;margin-left:4px;vertical-align:1px">기획(MD) 응답</span> <button type="button" class="qtip" data-tip="JUUN.J 브랜드 전체 SKU 중 EU로 수출되는 비중입니다. DPP 우선 적용 대상 규모를 가늠하는 질문입니다.">?</button></div>
+      <div class="choice" id="f-euratio"></div>
+    </div>
+    </div>
+    <div class="field"><div class="field-label">데이터 담당자 메모 (선택)</div>
+      <div class="field-hint">각 데이터를 가장 잘 아는 부서·담당자가 있다면 자유롭게 적어주세요</div>
+      <textarea id="f-owners" placeholder="예: 시험성적서는 QC팀 ○○ 프로가 가장 잘 압니다"></textarea>
+    </div>
+    <div class="btn-group"><button class="btn btn-primary" onclick="routeUser()">맞춤 설문 안내받기</button></div>
+  </div>
+
+  <div class="section hidden" id="sec-route" data-step="2">
+    <div class="section-num">✓</div>
+    <div class="section-title" id="route-greeting">맞춤 설문 안내</div>
+    <div class="section-sub" id="route-subtitle">귀 부서와 관련된 항목 위주로 안내합니다</div>
+    <div class="route-summary"><div class="route-summary-title">📋 응답 권장 영역</div><div class="route-list" id="route-list"></div></div>
+    <p style="font-size:13px;color:var(--gray-600);margin-top:14px;line-height:1.6">선택하신 부서 기준으로 <strong>위 영역의 문항만</strong> 순서대로 표시됩니다. 다른 부서 문항은 나오지 않습니다.</p>
+    <div class="btn-group"><button class="btn btn-secondary" onclick="goTo(1)">이전</button><button class="btn btn-primary" onclick="startSurvey()">설문 시작</button></div>
+  </div>
+
+  <div class="section hidden" id="sec-b1" data-step="3" data-key="b1" data-owners="기획(MD)">
+    <div class="section-num">B1</div><div class="section-title">제품 식별 정보</div><div class="section-sub">제품 ID, 명칭, 카테고리</div>
+    <div class="rel-badge" id="rel-b1"></div>
+    <div class="skip-card" id="skip-b1"><div class="icon">⏭</div><div class="content"><div class="title">이 영역은 제 담당이 아닙니다</div><div class="sub">한 번 클릭으로 다음 섹션으로</div></div><button class="btn-skip" onclick="skipSection()">건너뛰기</button></div>
+    <div class="dcards" id="dc-b1"></div>
+    <div class="btn-group"><button class="btn btn-secondary" onclick="prevSection()">이전</button><button class="btn btn-primary" onclick="nextSection()">다음</button></div>
+  </div>
+
+  <div class="section hidden" id="sec-b2" data-step="4" data-key="b2" data-owners="기획(MD), 소싱">
+    <div class="section-num">B2</div><div class="section-title">소재 조성 정보</div><div class="section-sub">소재 구성, 원산지, 인증</div>
+    <div class="rel-badge" id="rel-b2"></div>
+    <div class="skip-card" id="skip-b2"><div class="icon">⏭</div><div class="content"><div class="title">이 영역은 제 담당이 아닙니다</div><div class="sub">한 번 클릭으로 다음 섹션으로</div></div><button class="btn-skip" onclick="skipSection()">건너뛰기</button></div>
+    <div class="dcards" id="dc-b2"></div>
+    <div class="btn-group"><button class="btn btn-secondary" onclick="prevSection()">이전</button><button class="btn btn-primary" onclick="nextSection()">다음</button></div>
+  </div>
+
+  <div class="section hidden" id="sec-b3" data-step="5" data-key="b3" data-owners="소싱">
+    <div class="section-num">B3</div><div class="section-title">제조·공급망 정보</div><div class="section-sub">Tier별 협력사, 발주 서류</div>
+    <div class="rel-badge" id="rel-b3"></div>
+    <div class="skip-card" id="skip-b3"><div class="icon">⏭</div><div class="content"><div class="title">이 영역은 제 담당이 아닙니다</div><div class="sub">한 번 클릭으로 다음 섹션으로</div></div><button class="btn-skip" onclick="skipSection()">건너뛰기</button></div>
+    <div class="dcards" id="dc-b3"></div>
+    <div class="btn-group"><button class="btn btn-secondary" onclick="prevSection()">이전</button><button class="btn btn-primary" onclick="nextSection()">다음</button></div>
+  </div>
+
+  <div class="section hidden" id="sec-b4" data-step="6" data-key="b4" data-owners="소싱">
+    <div class="section-num">B4</div><div class="section-title">케어·시험·인증 정보</div><div class="section-sub">케어 방법, 시험성적서, 유해물질</div>
+    <div class="rel-badge" id="rel-b4"></div>
+    <div class="skip-card" id="skip-b4"><div class="icon">⏭</div><div class="content"><div class="title">이 영역은 제 담당이 아닙니다</div><div class="sub">한 번 클릭으로 다음 섹션으로</div></div><button class="btn-skip" onclick="skipSection()">건너뛰기</button></div>
+    <div class="dcards" id="dc-b4"></div>
+    <div class="btn-group"><button class="btn btn-secondary" onclick="prevSection()">이전</button><button class="btn btn-primary" onclick="nextSection()">다음</button></div>
+  </div>
+
+  <div class="section hidden" id="sec-b5" data-step="7" data-key="b5" data-owners="소싱, 경영관리(ESG)">
+    <div class="section-num">B5</div><div class="section-title">환경·포장 정보</div><div class="section-sub">탄소발자국, 포장재 · 포장재 문항은 EU 포장재 규정(PPWR) 대응 확인용으로, 재질·재활용성 데이터가 현재 어디서 관리되는지 파악하기 위한 것입니다</div>
+    <div class="rel-badge" id="rel-b5"></div>
+    <div class="skip-card" id="skip-b5"><div class="icon">⏭</div><div class="content"><div class="title">이 영역은 제 담당이 아닙니다</div><div class="sub">한 번 클릭으로 다음 섹션으로</div></div><button class="btn-skip" onclick="skipSection()">건너뛰기</button></div>
+    <div class="dcards" id="dc-b5"></div>
+    <div class="btn-group"><button class="btn btn-secondary" onclick="prevSection()">이전</button><button class="btn btn-primary" onclick="nextSection()">다음</button></div>
+  </div>
+
+  <div class="section hidden" id="sec-b6" data-step="8" data-key="b6" data-owners="소싱">
+    <div class="section-num">B6</div><div class="section-title">수출국별 케어라벨 규정</div><div class="section-sub">국가별 세탁기호·소재 표기 검수 현황 · 모르셔도 괜찮습니다, 인지 여부 자체가 조사 목적입니다</div>
+    <div class="rel-badge" id="rel-b6"></div>
+    <div class="skip-card" id="skip-b6"><div class="icon">⏭</div><div class="content"><div class="title">이 영역은 제 담당이 아닙니다</div><div class="sub">한 번 클릭으로 다음 섹션으로</div></div><button class="btn-skip" onclick="skipSection()">건너뛰기</button></div>
+    <div class="dcards" id="dc-b6"></div>
+    <div class="btn-group"><button class="btn btn-secondary" onclick="prevSection()">이전</button><button class="btn btn-primary" onclick="nextSection()">다음</button></div>
+  </div>
+
+  <div class="section hidden" id="sec-b7" data-step="9" data-key="b7" data-owners="소싱">
+    <div class="section-num">B7</div><div class="section-title">협력사 관리</div><div class="section-sub">공장 정보·원산지·시험성적서 등 협력사 보유 데이터를 요청할 계약 근거가 있는지 확인합니다 · 근거가 없으면 수집 단계에서 병목이 생길 수 있어 미리 점검하는 문항입니다</div>
+    <div class="rel-badge" id="rel-b7"></div>
+    <div class="skip-card" id="skip-b7"><div class="icon">⏭</div><div class="content"><div class="title">이 영역은 제 담당이 아닙니다</div><div class="sub">한 번 클릭으로 다음 섹션으로</div></div><button class="btn-skip" onclick="skipSection()">건너뛰기</button></div>
+    <div class="dcards" id="dc-b7"></div>
+    <div class="btn-group"><button class="btn btn-secondary" onclick="prevSection()">이전</button><button class="btn btn-primary" onclick="nextSection()">다음</button></div>
+  </div>
+
+  <div class="section hidden" id="sec-b9" data-step="11" data-key="b9" data-owners="물류">
+    <div class="section-num">B9</div><div class="section-title">수출·통관 정보</div><div class="section-sub">HS코드, 원산지 증명, EU 유통 · 부서에 해당하는 항목만 표시됩니다</div>
+    <div class="rel-badge" id="rel-b9"></div>
+    <div class="skip-card" id="skip-b9"><div class="icon">⏭</div><div class="content"><div class="title">이 영역은 제 담당이 아닙니다</div><div class="sub">한 번 클릭으로 다음 섹션으로</div></div><button class="btn-skip" onclick="skipSection()">건너뛰기</button></div>
+    <div class="dcards" id="dc-b9"></div>
+    <div class="btn-group"><button class="btn btn-secondary" onclick="prevSection()">이전</button><button class="btn btn-primary" onclick="nextSection()">다음</button></div>
+  </div>
+
+  <div class="section hidden" id="sec-b10" data-step="12" data-key="b10" data-owners="보안">
+    <div class="section-num">B10</div><div class="section-title">정보보안·개인정보</div><div class="section-sub">GDPR, 데이터 반출 통제, 공개 검토 · 현황 인식 수준의 가벼운 문항입니다</div>
+    <div class="rel-badge" id="rel-b10"></div>
+    <div class="skip-card" id="skip-b10"><div class="icon">⏭</div><div class="content"><div class="title">이 영역은 제 담당이 아닙니다</div><div class="sub">한 번 클릭으로 다음 섹션으로</div></div><button class="btn-skip" onclick="skipSection()">건너뛰기</button></div>
+    <div class="dcards" id="dc-b10"></div>
+    <div class="btn-group"><button class="btn btn-secondary" onclick="prevSection()">이전</button><button class="btn btn-primary" onclick="nextSection()">다음</button></div>
+  </div>
+
+  <div class="section hidden" id="sec-c" data-step="13" data-key="c" data-owners="IT">
+    <div class="section-num">C</div><div class="section-title">데이터 거버넌스</div><div class="section-sub">5점 척도 · 1점(전혀 아님) ~ 5점(매우 그러함)</div>
+    <div class="rel-badge" id="rel-c"></div>
+    <div class="skip-card" id="skip-c"><div class="icon">⏭</div><div class="content"><div class="title">이 영역은 제 담당이 아닙니다</div><div class="sub">한 번 클릭으로 다음 섹션으로</div></div><button class="btn-skip" onclick="skipSection()">건너뛰기</button></div>
+    <div class="field" data-q="gov1"><div class="field-label">제품 데이터의 정확성을 책임지는 담당자가 명확히 지정되어 있다</div><div class="likert"></div><div class="likert-ends"><span>전혀 아님</span><span>매우 그러함</span></div></div>
+    <div class="field" data-q="gov2"><div class="field-label">데이터 변경 이력이 시스템에 자동 기록된다 <button type="button" class="qtip" data-tip="누가 언제 어떤 값을 바꿨는지가 시스템에 자동으로 남는 기능을 말합니다.">?</button></div><div class="likert"></div><div class="likert-ends"><span>전혀 아님</span><span>매우 그러함</span></div></div>
+    <div class="field" data-q="gov3"><div class="field-label">동일 데이터가 여러 시스템에 있을 때 어느 것이 최신본인지 명확하다 <button type="button" class="qtip" data-tip="같은 정보가 SAP·엑셀 등 여러 곳에 있을 때 어느 것이 공식 최신 데이터인지를 뜻합니다.">?</button></div><div class="likert"></div><div class="likert-ends"><span>전혀 아님</span><span>매우 그러함</span></div></div>
+    <div class="field" data-q="gov4"><div class="field-label">데이터 접근 권한이 부서·역할별로 명확히 통제되고 있다</div><div class="likert"></div><div class="likert-ends"><span>전혀 아님</span><span>매우 그러함</span></div></div>
+    <div class="btn-group"><button class="btn btn-secondary" onclick="prevSection()">이전</button><button class="btn btn-primary" onclick="nextSection()">다음</button></div>
+  </div>
+
+  <div class="section hidden" id="sec-d" data-step="14" data-key="d" data-owners="소싱">
+    <div class="section-num">D</div><div class="section-title">공급망 가시성</div><div class="section-sub">Tier별 협력사 정보 확보 수준</div>
+    <div class="rel-badge" id="rel-d"></div>
+    <div class="skip-card" id="skip-d"><div class="icon">⏭</div><div class="content"><div class="title">이 영역은 제 담당이 아닙니다</div><div class="sub">한 번 클릭으로 다음 섹션으로</div></div><button class="btn-skip" onclick="skipSection()">건너뛰기</button></div>
+    <div class="field"><div class="field-label">JUUN.J 봉제(Tier 1) 협력사 수</div>
+      <div class="field-hint">대략적인 숫자로 직접 입력해 주세요 (예: 8)</div>
+      <input type="text" id="f-t1count" inputmode="numeric" placeholder="예: 8" style="max-width:220px" oninput="this.value=this.value.replace(/[^0-9]/g,'')">
+    </div>
+    <div class="field" data-q="sc1"><div class="field-label">Tier 1(봉제) 협력사의 명단·소재지·연락처를 즉시 확인할 수 있다 <button type="button" class="qtip" data-tip="Tier 1은 완제품을 봉제·생산하는 1차 협력공장을 뜻합니다.">?</button></div><div class="likert"></div><div class="likert-ends"><span>전혀 아님</span><span>매우 그러함</span></div></div>
+    <div class="field" data-q="sc2"><div class="field-label">Tier 2(원단·염색·가공) 협력사 정보를 파악하고 있다 <button type="button" class="qtip" data-tip="Tier 2는 원단 염색·후가공 등 2차 공정 업체를 뜻합니다.">?</button></div><div class="likert"></div><div class="likert-ends"><span>전혀 아님</span><span>매우 그러함</span></div></div>
+    <div class="field" data-q="sc3"><div class="field-label">Tier 3 이상(원사·원료) 협력사까지 추적 가능하다 <button type="button" class="qtip" data-tip="Tier 3 이상은 원단 제직·원사·원료 등 공급망 최상류 업체를 뜻합니다.">?</button></div><div class="likert"></div><div class="likert-ends"><span>전혀 아님</span><span>매우 그러함</span></div></div>
+    <div class="field" data-q="sc4"><div class="field-label">협력사들은 우리가 요청하는 데이터를 잘 제공해 준다</div><div class="likert"></div><div class="likert-ends"><span>전혀 아님</span><span>매우 그러함</span></div></div>
+    <div class="btn-group"><button class="btn btn-secondary" onclick="prevSection()">이전</button><button class="btn btn-primary" onclick="nextSection()">다음</button></div>
+  </div>
+
+  <div class="section hidden" id="sec-e" data-step="15" data-key="e" data-owners="IT">
+    <div class="section-num">E</div><div class="section-title">프로세스 성숙도</div><div class="section-sub">자동화·표준화 수준 진단</div>
+    <div class="rel-badge" id="rel-e"></div>
+    <div class="skip-card" id="skip-e"><div class="icon">⏭</div><div class="content"><div class="title">이 영역은 제 담당이 아닙니다</div><div class="sub">한 번 클릭으로 다음 섹션으로</div></div><button class="btn-skip" onclick="skipSection()">건너뛰기</button></div>
+    <div class="field" data-q="pr1"><div class="field-label">데이터 입력·관리에서 수기 작업보다 시스템 자동화 비중이 높다</div><div class="likert"></div><div class="likert-ends"><span>전혀 아님</span><span>매우 그러함</span></div></div>
+    <div class="field" data-q="pr2"><div class="field-label">시즌별 반복 업무가 표준 매뉴얼·템플릿으로 정착되어 있다</div><div class="likert"></div><div class="likert-ends"><span>전혀 아님</span><span>매우 그러함</span></div></div>
+    <div class="field" data-q="pr3"><div class="field-label">데이터 오류·누락 발생 시 신속히 수정·재공유되는 프로세스가 있다</div><div class="likert"></div><div class="likert-ends"><span>전혀 아님</span><span>매우 그러함</span></div></div>
+    <div class="btn-group"><button class="btn btn-secondary" onclick="prevSection()">이전</button><button class="btn btn-primary" onclick="nextSection()">다음</button></div>
+  </div>
+
+  <div class="section hidden" id="sec-g" data-step="17" data-key="g" data-common="true">
+    <div class="section-num">G</div><div class="section-title">위험 인식 & Quick Win</div><div class="section-sub">모든 응답자께 여쭙는 항목입니다</div>
+    <div class="rel-badge rel-common">★ 모든 부서 공통</div>
+    <div class="field" data-q="rk1"><div class="field-label">EU ESPR DPP 규제 미대응 시 우리 비즈니스에 미치는 영향이 크다 <button type="button" class="qtip" data-tip="ESPR은 EU 에코디자인 규정이며, DPP는 그에 따라 제품마다 발급되는 디지털 제품 여권입니다.">?</button></div><div class="likert"></div><div class="likert-ends"><span>전혀 아님</span><span>매우 그러함</span></div></div>
+    <div class="field"><div class="field-label">가장 위험이 크다고 생각하는 데이터 영역 (1개 선택) <button type="button" class="qtip" data-tip="DPP 도입 과정에서 준비가 가장 어렵거나 문제가 될 것 같다고 생각하는 데이터 영역을 골라 주세요. 정답이 있는 질문이 아니며, 부서별 인식 차이를 비교해 우선 대응 순서를 정하는 데 활용됩니다.">?</button></div>
+      <div class="options">
+        <div class="opt"><input type="radio" name="risk" id="rk-a" value="공급망 추적"><label for="rk-a">공급망 추적</label></div>
+        <div class="opt"><input type="radio" name="risk" id="rk-b" value="PCF"><label for="rk-b">탄소발자국/PCF</label></div>
+        <div class="opt"><input type="radio" name="risk" id="rk-c" value="인증서"><label for="rk-c">소재 인증서</label></div>
+        <div class="opt"><input type="radio" name="risk" id="rk-d" value="시스템 연동"><label for="rk-d">시스템 연동</label></div>
+        <div class="opt"><input type="radio" name="risk" id="rk-e" value="벤더 협조"><label for="rk-e">벤더 협조</label></div>
+        <div class="opt"><input type="radio" name="risk" id="rk-f" value="법무·보안"><label for="rk-f">법무·보안</label></div>
+        <div class="opt"><input type="radio" name="risk" id="rk-g" value="현업 입력 부담"><label for="rk-g">현업 입력 부담</label></div>
+      </div>
+    </div>
+    <div class="field"><div class="field-label">빠르게 개선 가능한 영역 (Quick Win, 1개 선택) <button type="button" class="qtip" data-tip="큰 시스템 변경 없이 단기간(1~2개월)에 정리·개선할 수 있다고 보시는 영역입니다. 프로젝트 초기에 성과를 낼 수 있는 지점을 찾기 위한 질문으로, 감으로 답하셔도 괜찮습니다.">?</button></div>
+      <div class="options">
+        <div class="opt"><input type="radio" name="qw" id="qw-a" value="제품 식별"><label for="qw-a">제품 식별 정리</label></div>
+        <div class="opt"><input type="radio" name="qw" id="qw-b" value="시험성적서"><label for="qw-b">시험성적서 디지털화</label></div>
+        <div class="opt"><input type="radio" name="qw" id="qw-c" value="소재 조성"><label for="qw-c">소재 조성 정비</label></div>
+        <div class="opt"><input type="radio" name="qw" id="qw-d" value="Tier 1"><label for="qw-d">Tier 1 명단 정리</label></div>
+        <div class="opt"><input type="radio" name="qw" id="qw-e" value="케어 라벨"><label for="qw-e">케어 라벨 표준화</label></div>
+        <div class="opt"><input type="radio" name="qw" id="qw-f" value="모름"><label for="qw-f">잘 모르겠음</label></div>
+      </div>
+    </div>
+    <div class="field"><div class="field-label">바이어·유통사의 데이터 요구 경험 <button type="button" class="qtip" data-tip="유럽 등 해외 바이어·유통사가 제품의 환경·공급망 데이터를 요구한 적이 있는지 묻습니다. DPP 대응의 시급성을 가늠하는 실측 지표입니다.">?</button></div>
+      <div class="options">
+        <div class="opt"><input type="radio" name="buyer" id="by1" value="이미 받고 있음"><label for="by1">이미 요구받고 있음</label></div>
+        <div class="opt"><input type="radio" name="buyer" id="by2" value="문의 수준"><label for="by2">문의 수준으로 받음</label></div>
+        <div class="opt"><input type="radio" name="buyer" id="by3" value="없음"><label for="by3">없음</label></div>
+        <div class="opt"><input type="radio" name="buyer" id="by4" value="모름"><label for="by4">모름</label></div>
+      </div>
+    </div>
+    <div class="field"><div class="field-label">기타 의견이나 우려 사항 (선택)</div>
+      <div class="field-hint">데이터 관리에서 개선이 필요한 점, DPP 도입 관련 우려 등 자유롭게 남겨 주세요</div>
+      <textarea id="f-etcopinion" placeholder="예: 시험성적서가 이메일로만 관리되어 찾기 어렵습니다"></textarea>
+    </div>
+    <div class="btn-group"><button class="btn btn-secondary" onclick="prevSection()">이전</button><button class="btn btn-primary" onclick="nextSection()">다음</button></div>
+  </div>
+
+  <div class="section hidden" id="sec-summary" data-step="19">
+    <div class="section-num">✓</div><div class="section-title">응답 내용 확인</div><div class="section-sub">제출 전에 내용을 확인해 주세요 · 수정이 필요하면 아래 버튼으로 처음부터 확인 후 수정할 수 있습니다 (작성한 내용은 그대로 유지됩니다) · <b>제출 후에는 수정할 수 없습니다</b></div>
+    <div id="summary-stats" class="sum-stat"></div>
+    <div id="summary-content"></div>
+    <div class="btn-group"><button class="btn btn-secondary" onclick="goTo(1)">처음부터 확인 후 수정하기</button><button class="btn btn-submit" onclick="submitSurvey()">최종 제출</button></div>
+  </div>
+
+  <div class="section hidden" id="sec-done" data-step="20">
+    <div class="complete">
+      <div class="complete-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+      <h2>진단이 제출되었습니다</h2>
+      <p style="margin-top:8px;color:var(--gray-600)">응답해 주셔서 감사합니다.<br>응답 결과는 CARE ID R&amp;D 부서가 취합하여<br>JUUN.J ID(DPP) 셋팅을 위한 자료와 갭 분석 리포트로 제공될 예정입니다.<br>제출된 응답은 수정할 수 없으며, 재응답이 필요한 경우 처음부터 다시 작성해 주세요.<br>아래에서 응답 내용을 파일로 내려받으실 수 있습니다.</p>
+      <div class="done-actions">
+        <button class="btn btn-primary" onclick="downloadResults()">설문 결과 다운로드</button>
+        <button class="btn btn-secondary" onclick="restartSurvey()">처음으로 돌아가기</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="page-footer">
+    <div class="pf-label">담당 부서</div>
+    <div class="pf-main">CARE ID R&amp;D 부서</div>
+    <div class="pf-contact"><a href="mailto:rnd@careid.center">rnd@careid.center</a></div>
+    <div style="font-size:10.5px;font-weight:700;letter-spacing:.12em;color:var(--gray-400);margin-top:12px">CARE ID DPP READINESS PROGRAM · VER 1.2</div>
+  </footer>
+</div>
+
+<div id="map-view" style="display:none;position:fixed;inset:0;z-index:500;background:rgba(16,20,32,.45);padding:20px;overflow:auto">
+  <div style="max-width:960px;margin:20px auto;background:#fff;border-radius:14px;padding:26px 26px 30px;position:relative">
+    <button type="button" onclick="toggleMap(false)" style="position:absolute;top:16px;right:16px;width:32px;height:32px;border:1px solid var(--gray-200);border-radius:8px;background:#fff;font-size:15px;cursor:pointer;color:var(--gray-500)">✕</button>
+    <div style="font-size:17px;font-weight:800;letter-spacing:-.3px">부서별 문항 매핑표</div>
+    <div style="font-size:12.5px;color:var(--gray-500);margin:5px 0 16px">어느 부서가 어떤 문항 세트에 응답하는지 정리한 표입니다. 부서 선택 시 ● 담당 영역과 ★ 공통 영역만 표시됩니다.</div>
+    <div id="map-table" style="overflow-x:auto"></div>
+    <div style="margin-top:16px;background:var(--gray-50);border:1px solid var(--gray-200);border-radius:16px;padding:18px 20px">
+      <div style="font-size:12.5px;font-weight:800;color:var(--gray-800);margin-bottom:9px">이 매핑은 이렇게 설계되었습니다</div>
+      <div style="font-size:12px;color:var(--gray-600);line-height:1.8">
+        <b style="color:var(--blue)">● 담당 영역</b> — 해당 부서가 데이터를 직접 만들거나 관리하는 영역입니다. 다른 부서가 답하면 부정확해지는 질문은 원천 부서에만 배정해, 응답 부담과 데이터 왜곡을 동시에 줄였습니다.<br>
+        <b style="color:var(--gray-500)">★ 공통 영역</b> — 위험 인식(G)은 부서 간 인식 차이를 비교하는 것이 목적이라 모든 부서가 응답합니다.<br><br>
+        환경·포장(B5)은 소싱·경영관리(ESG) 양쪽에 열려 있으며, 포장재 문항은 EU 포장재 규정(PPWR) 대응 확인용입니다. 규모 문항(SKU 수·EU 수출 비중)은 응답 중복을 막기 위해 기획(MD)만 응답합니다.<br><br>
+        수출국 라벨 규정(B6)은 <b>"알고 있는지" 자체가 진단 지표</b>인 영역입니다. 모르는 항목은 "이번에 처음 알았음"을 선택하시면 되며, 그 응답 역시 중요한 진단 데이터로 활용됩니다.<br><br>
+        IT 시스템 상세 환경은 설문이 아닌 별도 실무 협의에서 확인할 예정입니다.
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const SHEET_ENDPOINT = "https://script.google.com/macros/s/AKfycbwmswrpaZV5N28LJJ6ZbVkr-tUOB56cqDCDWjEUDWwQpuM4Kmmp-88GVAUrrJipIj5kUA/exec";
+
+async function postJSON(payload){
+  if(!SHEET_ENDPOINT) throw new Error('SHEET_ENDPOINT_NOT_SET');
+  const res=await fetch(SHEET_ENDPOINT,{method:'POST',body:JSON.stringify(payload)});
+  if(!res.ok) throw new Error('HTTP '+res.status);
+  return res.json();
+}
+
+function coverEnter_(){
+  var cv=document.getElementById('cover');
+  cv.classList.add('out');
+  document.body.classList.remove('locked');
+  setTimeout(function(){cv.style.display='none'},650);
+}
+function coverError_(msg){
+  var pw=document.getElementById('cover-pw');
+  var err=document.getElementById('cover-err');
+  if(msg)err.textContent=msg;
+  err.style.visibility='visible';
+  pw.classList.remove('shake');void pw.offsetWidth;pw.classList.add('shake');
+  pw.value='';pw.focus();
+}
+async function checkCover(){
+  var pw=document.getElementById('cover-pw');
+  var btn=document.querySelector('.cover-btn');
+  var val=(pw.value||'').trim();
+  if(!val){coverError_('비밀번호를 입력해 주세요');return;}
+  if(!SHEET_ENDPOINT){coverError_('서버가 아직 연결되지 않았습니다 · 관리자에게 문의해 주세요');return;}
+  if(btn){btn.disabled=true;btn.textContent='확인 중…';}
+  try{
+    var r=await postJSON({action:'auth',password:val});
+    if(r&&r.ok){coverEnter_();}
+    else{coverError_('비밀번호가 올바르지 않습니다');}
+  }catch(e){
+    coverError_('네트워크 오류입니다 · 잠시 후 다시 시도해 주세요');
+  }finally{
+    if(btn){btn.disabled=false;btn.textContent='입장하기';}
+  }
+}
+(function(){var pw=document.getElementById('cover-pw');if(pw){pw.addEventListener('keydown',function(e){if(e.key==='Enter')checkCover()});setTimeout(function(){pw.focus()},300);}})();
+const TOTAL=20;let cur=1;
+const DEPT_RELEVANT={
+  '소싱':['b2','b3','b4','b5','b6','b7','d'],
+  '기획(MD)':['b1','b2'],
+  '물류':['b9'],
+  'IT':['c','e'],
+  '보안':['b10'],
+  '경영관리(ESG)':['b5']
+};
+const SCALE_DEPTS=['기획(MD)'];
+const COMMON_KEYS=['g'];
+const ALL_KEYS=['b1','b2','b3','b4','b5','b6','b7','b9','b10','c','d','e','g'];
+const KEY_NAMES={b1:'제품 식별',b2:'소재 조성',b3:'공급망',b4:'케어·시험·인증',b5:'환경·포장',b6:'수출국 라벨 규정',b7:'협력사 관리',b9:'수출·통관',b10:'정보보안·개인정보',c:'데이터 거버넌스',d:'공급망 가시성',e:'프로세스 성숙도',g:'위험·우선순위'};
+let userDept='',relevantKeys=new Set();
+
+const LOC=["SAP","PLM","엑셀","이메일·개인 PC","협력사·외부기관","기타","모름"];
+const H4=["전 제품 있음","일부","없음","모름"];
+const CH=["변경 시 즉시 반영","시즌 단위 일괄","반영 안 됨","모름"];
+const SEN=["공개 무방","내부 전용(기밀)","계약·법무 확인 필요","판단 어려움"];
+const ST=["시스템","공유폴더·엑셀","이메일·개인 PC","종이 원본만","모름"];
+const AW=["규정을 알고 실무 적용중","존재만 알고 있음","이번에 처음 알았음"];
+const AP=["라벨 제작·검수에 반영중","반영 안 됨","해당국 수출 없음","모름"];
+const T2=[["파악 수준",["주요 소재는 파악","요청 시 공급사 통해 확인 가능","전혀 파악 안 됨","모름"]],["확보 경로",["자체 관리","벤더·공급사에 의존","시험성적서에서 간접 확인","없음"]]];
+const DATA={
+ b1:[
+  {n:"제품 고유 식별자 (GTIN, 사내 품번)",t:"GTIN은 전 세계 공통 상품번호(바코드 번호), 사내 품번은 스타일코드 등 회사 내부 제품 코드입니다. DPP에서 제품 하나하나의 여권을 연결하는 기준이 됩니다.",d:[["보유 형태",["사내 품번+GTIN 모두","사내 품번만","없음","모름"]],["관리 위치",LOC],["코드 체계",["전사 단일 체계","브랜드·시즌마다 다름","담당자마다 다름","모름"]]]},
+  {n:"영문 제품명·설명",t:"EU 소비자에게 공개되는 DPP에는 영문 제품명·설명이 필요합니다. 현재 영문명이 별도로 관리되는지 묻는 질문입니다.",d:[["관리 현황",["한글·영문 모두 체계적 관리","한글만 관리(수출 시 개별 번역)","한글만 있고 영문 없음","모름"]],["관리 위치",LOC]]},
+  {n:"브랜드·시즌·컬렉션",t:"제품이 속한 브랜드, 출시 시즌(예: 27 F/W), 컬렉션 구분 정보입니다.",d:[["보유",H4],["관리 위치",LOC],["시즌 코드 체계",["전사 통일(예: 27FW)","브랜드마다 다름","모름"]]]},
+  {n:"제품 카테고리",t:"아우터·니트·팬츠 같은 제품 분류 체계입니다. DPP에서 카테고리별로 요구 데이터가 달라질 수 있어 분류 기준이 중요합니다.",d:[["보유",H4],["관리 위치",LOC],["분류 체계",["전사 표준 분류","브랜드·팀별 상이","담당자 임의 분류","모름"]]]},
+  {n:"제품 이미지",t:"제품 대표 사진·화보 이미지입니다. DPP 화면에 노출될 수 있어 사용 권리(저작권) 확인이 필요합니다.",d:[["보유",["전 제품 공식 이미지","일부","없음","모름"]],["관리 위치",["시스템(DAM 등)","공유폴더","개인 PC·이메일","모름"]],["사용 권리",["자사 보유(자체 촬영 등)","외주 촬영(계약 확인 필요)","모름"]]]}
+ ],
+ b2:[
+  {n:"소재 조성 비율",t:"겉감·안감별 섬유 성분과 비율(예: 면 60%·폴리에스터 40%)입니다. DPP 필수 항목 중 하나입니다.",d:[["보유",H4],["관리 위치",["PLM","BOM 엑셀","테크팩·작업지시서","시험성적서로만 확인","모름"]],["근거",["시험성적서로 검증","공급사 스펙 신뢰","자체 기재(검증 없음)","모름"]],["변경 반영",CH]]},
+  {n:"원사/원단 품명·규격",t:"사용한 원단의 품명, 혼용률, 중량(g/㎡) 등 스펙 정보입니다.",d:[["보유",H4],["관리 위치",LOC],["변경 반영",CH]]},
+  {n:"소재별 원산지",t:"완제품이 아닌 원단·원사 단위의 생산 국가입니다. DPP는 공정별 국가 정보를 요구할 수 있습니다.",d:[["파악 수준",["소재 단위로 파악","주요 소재만","완제품 원산지만 앎","모름"]],["관리 위치",LOC],["변경 반영",CH]]},
+  {n:"재생 소재 사용 여부·비율",t:"재활용 원료(예: 재생 폴리에스터)의 사용 여부와 비율입니다. ESPR이 요구하는 대표 항목입니다.",d:[["보유",["비율 수치로 관리","사용 여부만 관리","사용 안 함","모름"]],["근거",["GRS 등 인증 기반","공급사 주장","근거 없음","모름"]],["관리 위치",LOC]]},
+  {n:"소재 인증서 (GRS, OEKO-TEX)",t:"GRS(재생 원료), OEKO-TEX(유해물질 안전) 등 소재 관련 국제 인증서입니다. 유효기간이 있어 만료 관리가 중요합니다.",d:[["확보",["사본 확보","공급사가 보유(사본 미확보)","해당 소재 없음","모름"]],["보관",["시스템","공유폴더·엑셀","이메일 산재","모름"]],["유효기간 관리",["만료 추적함","확인 안 함","모름"]],["인증 범위",["공장·품목 범위까지 확인","인증서 존재만 확인","모름"]]]}
+ ],
+ b3:[
+  {n:"Tier 1 봉제 공장명·소재지",t:"완제품을 봉제·생산하는 1차 협력공장입니다. DPP 제조 정보의 기본입니다.",d:[["파악 수준",["전 제품 공장 특정 가능","벤더까지만 파악(공장은 벤더 배정)","파악 안 됨","모름"]],["관리 위치",["시스템","엑셀","계약서·발주서로만","모름"]],["변경 반영",["공장 변경 즉시","시즌 단위 정리","갱신 안 됨","모름"]],["공개 민감도",SEN]]},
+  {n:"Tier 2 염색·가공 업체",t:"원단 염색·후가공 등 2차 공정 업체입니다. EU 규제가 점차 요구하는 정보입니다.",d:T2},
+  {n:"Tier 3 직물(원단) 업체",t:"원단을 제직(생산)하는 업체입니다.",d:T2},
+  {n:"Tier 4 원사·원료 업체",t:"원사·원면 등 공급망 최상류 원료 업체입니다.",d:T2},
+  {n:"업체 사업자번호·고유코드",t:"협력사의 사업자등록번호 또는 글로벌 업체 코드(DUNS 등)입니다. DPP에서 업체를 특정하는 데 쓰입니다.",d:[["보유",["전 업체","국내 업체만","없음","모름"]],["관리 위치",LOC]]},
+  {n:"발주서·인보이스·선적서류",t:"PO, 인보이스, B/L 등 거래 증빙 서류입니다. 원산지·공급망 검증의 근거가 되며, 단가 정보가 포함되어 공개 범위 판단이 중요합니다.",d:[["보관",["전건 체계적 보관","부분 보관","담당자 개인 보관","모름"]],["형태",["시스템","폴더(스캔)","이메일·종이","모름"]],["공개 민감도",["단가 비공개 필수","단가 마스킹 시 활용 가능","판단 어려움"]]]}
+ ],
+ b4:[
+  {n:"세탁·건조·다림질 케어 방법",t:"케어라벨에 표기되는 취급 방법(기호·문구)입니다. DPP 유지관리 필수 항목의 원천입니다.",d:[["보유",H4],["관리 형태",["시스템 데이터로 관리","라벨 발주서·엑셀","라벨 실물·이미지로만","모름"]],["작성 근거",["시험 결과 기반","소재사 권고","관행적 기재","모름"]]]},
+  {n:"수선 가능 여부·방법",t:"소비자에게 안내하는 수선 가능 여부와 방법입니다. DPP 순환성 항목입니다.",d:[["보유",["표준 안내 있음","브랜드별 상이","없음","모름"]],["수선 서비스",["자체 운영","외주","없음","모름"]]]},
+  {n:"시험성적서 (혼용률·물성)",t:"KOTITI·FITI 등 시험기관이 발행하는 품질 시험 결과서입니다. DPP 데이터의 신뢰 등급을 높이는 핵심 증빙입니다.",d:[["확보 단위",["스타일(제품)별 확보","원단(소재)별 확보","일부만","없음·모름"]],["보관",ST],["제품 연결",["품번과 매칭 정리됨","필요할 때 수작업으로 찾음","연결 안 됨","모름"]],["유효기간",["만료 추적함","시즌마다 재발급","관리 안 함","모름"]]]},
+  {n:"유해물질 시험 (REACH SVHC)",t:"EU 화학물질 규정(REACH)의 고위험 우려물질(SVHC) 시험입니다. EU 수출 시 확인 요구가 늘고 있습니다.",d:[["실시 현황",["정기 실시","바이어 요청 시만","실시 안 함","모름"]],["보관",ST]]},
+  {n:"내구성 시험 (필링·인장강도)",t:"보풀(필링), 인장강도 등 내구성 품질 시험입니다. ESPR의 내구성 항목과 연결됩니다.",d:[["실시 현황",["전 스타일","신소재·일부만","실시 안 함","모름"]],["보관",ST]]}
+ ],
+ b5:[
+  {n:"제품별 탄소발자국 (PCF)",o:["경영관리(ESG)"],t:"제품 1개가 생산·유통되며 배출하는 온실가스량입니다. 현재는 자율 항목이나 EU가 단계적으로 요구할 전망입니다.",d:[["현황",["일부 제품 산정 경험","회사 단위만 산정(제품 단위 아님)","산정 안 함","모름"]],["기초 데이터",["에너지·용수 등 수집중","수집 안 함","모름"]]]},
+  {n:"Scope 3 배출 데이터",o:["경영관리(ESG)"],t:"회사가 직접 배출하지 않지만 공급망·물류 등에서 발생하는 간접 온실가스 배출입니다(ESG 공시 용어).",d:[["현황",["산정·보고중","준비중","안 함","모름"]],["담당",["ESG 전담 조직","담당자 겸직","없음","모름"]]]},
+  {n:"포장재 소재·중량",t:"폴리백·행택·박스 등 포장재의 재질과 무게입니다. EU 포장재 규정(PPWR) 대응의 기초 데이터입니다.",d:[["보유",["재질+중량 관리","재질만 파악","관리 안 함","모름"]],["관리 위치",["시스템","발주서·엑셀","모름"]]]},
+  {n:"포장재 재활용 가능 여부",t:"각 포장재가 재활용 가능한 재질인지에 대한 판단 정보입니다.",d:[["보유",["재질별 판단 정리됨","미정리","모름"]],["근거",["공급사 확인","자체 판단","없음"]]]}
+ ],
+ b6:[
+  {n:"수출국별 라벨 검수 체계 (종합)",t:"케어라벨의 세탁기호·소재 명칭·언어는 수출국마다 기준이 다릅니다. 수출국 규정에 맞춰 라벨을 확인한 뒤 출고하는 체계가 있는지 묻습니다.",d:[["검수 체계",["수출국별 규정 검수 후 출고","바이어·벤더가 확인","국내 기준으로만 제작","검수 없음","모름"]],["담당 주체",["사내 전담(QC 등)","라벨 업체에 위임","시험기관 검토 의뢰","담당 불명확","모름"]],["문제 경험",["지적·반품·통관보류 경험 있음","없음","모름"]]]},
+  {n:"중국 (GB 표준)",t:"중국은 강제 표준 GB를 따릅니다. 세탁기호(GB/T 8685), 섬유 함량 표기(GB/T 29862), 안전등급 A·B·C 표기(GB 18401)와 중국어 표기가 요구됩니다.",d:[["인지 수준",AW],["대응 현황",AP]]},
+  {n:"일본 (JIS)",t:"일본은 JIS L 0001 세탁기호와 가정용품품질표시법에 따른 섬유 조성 표기, 일본어 표기가 요구됩니다.",d:[["인지 수준",AW],["대응 현황",AP]]},
+  {n:"미국 (FTC)",t:"미국은 FTC 케어라벨 규정과 섬유제품 표시법을 따르며, 영어 표기와 RN 번호 관리가 관련됩니다.",d:[["인지 수준",AW],["대응 현황",AP]]},
+  {n:"EU (섬유 명칭 규정)",t:"EU는 섬유 명칭 규정(EU 1007/2011)에 따라 승인된 섬유 명칭만 쓸 수 있고 판매국 언어 표기가 필요합니다. 세탁기호(ISO 3758)는 GINETEX 상표권 관리 대상이라 사용 조건 확인이 필요할 수 있습니다.",d:[["인지 수준",AW],["대응 현황",AP]]},
+  {n:"한국 (KC·KS)",t:"국내 판매 제품은 KC 안전표시와 KS 취급기호 기준, 한글 표기를 따릅니다. 내수 기준과 수출 기준의 차이를 확인하는 항목입니다.",d:[["인지 수준",AW],["대응 현황",["라벨 제작·검수에 반영중","반영 안 됨","내수 판매 없음","모름"]]]},
+  {n:"프랑스 환경 라벨 (AGEC·Triman)",t:"프랑스는 AGEC법에 따라 분리배출 마크(Triman)와 환경 정보 표기가 의무입니다. EU 판매 시 국가별로 라벨 요건이 추가되는 대표 사례입니다.",d:[["인지 수준",AW],["대응 현황",AP]]}
+ ],
+ b9:[
+  {n:"제품별 HS코드 관리",t:"HS코드는 수출입 통관에 쓰는 국제 관세 품목분류 코드입니다. DPP·통관 데이터 연계의 기초가 됩니다.",d:[["보유",["전 제품 부여·관리","일부만","관세사·포워더에 위임","모름"]],["관리 위치",["시스템","엑셀","관세사·포워더 보관","모름"]]]},
+  {n:"원산지 증명(C/O)·FTA 활용",t:"원산지증명서(C/O)는 제품의 생산 국가를 공식 증명하는 서류입니다. 한-EU FTA 등 관세 혜택과 DPP 원산지 데이터의 근거가 됩니다.",d:[["발급·보관",["체계적 발급·보관","건별 처리","관세사 위임","모름"]],["FTA 활용",["FTA 원산지증명 활용중","활용 안 함","모름"]]]},
+  {n:"통관 서류 보관·문제 경험",t:"수출입 신고필증, 선적서류 등 통관 관련 서류의 보관 체계와, 라벨·서류 문제로 통관이 지연·보류된 경험을 묻습니다.",d:[["서류 보관",["시스템","폴더(스캔)","이메일·종이","모름"]],["문제 경험",["라벨·서류 문제로 지연·보류 경험 있음","없음","모름"]]]},
+  {n:"EU 수출 대상국·유통채널",t:"EU 내 어느 국가·채널(직영, 홀세일, 온라인)로 판매되는지입니다. DPP 적용 범위를 정하는 기초 정보입니다.",d:[["보유",["국가·채널별 정리","대략 파악","없음","모름"]],["관리 위치",LOC]]},
+  {n:"EU 수입자·책임자(EU 대리인) 정보",t:"EU 규정상 제품의 경제운영자로 DPP에 표기되는 현지 수입자 또는 EU 대리인 정보입니다. EU 일반제품안전규정(GPSR)도 EU 내 책임자 지정을 요구합니다.",d:[["보유",["수입자·EU 대리인 지정됨","파트너 통해 확인 필요","없음","모름"]],["관리 위치",LOC]]}
+ ],
+ b10:[
+  {n:"GDPR·개인정보 대응 체계",t:"GDPR은 EU 개인정보보호법입니다. DPP 자체는 제품 정보지만, 협력사 담당자 연락처 등 개인정보 처리가 동반될 수 있어 대응 현황을 확인합니다.",d:[["대응 현황",["대응 체계 운영중(EU 대리인 등)","검토중","해당 없음으로 판단","모름"]],["담당",["전담 조직","담당자 겸직","모름"]]]},
+  {n:"외부 서비스(SaaS) 데이터 반출 통제",t:"사내 데이터를 외부 클라우드 서비스에 올릴 때의 보안 심사·승인 절차와 통제 수단을 묻습니다. DPP 플랫폼 도입 시 거치게 될 절차입니다.",d:[["심사 절차",["정해진 심사 절차 있음","절차는 있으나 상세 모름","없음","모름"]],["통제 수단",["반출 통제 솔루션(DLP 등) 운영","정책만 존재","없음","모름"]]]},
+  {n:"제품정보 대외 공개 시 보안 검토",t:"DPP는 제품·공급망 정보를 소비자에게 공개합니다. 공개 범위 결정에 보안 부서가 관여하는지, ESPR·DPP 규제를 인지하고 있는지 묻습니다.",d:[["관여 방식",["공개 전 보안 검토 필수","사안별 협의","관여 없음","모름"]],["ESPR·DPP 인지",["알고 있음","이번에 처음 알았음"]]]}
+ ],
+ b7:[
+  {n:"협력사 계약의 데이터 제공 조항",t:"협력사 계약서에 공급망·소재 정보 제공 의무가 들어 있는지 묻습니다. 공장 정보·원단 원산지·시험성적서 등 협력사 보유 데이터를 받아야 할 때, 계약상 요청 근거가 있으면 수집이 원활해집니다.",d:[["조항 현황",["표준 계약에 포함","일부 계약만","없음","계약마다 달라 확인 필요","모름"]]]},
+  {n:"정보 기밀등급 분류 체계",t:"사내 정보를 대외비·내부용·공개 가능 등으로 나누는 기준입니다. DPP로 어디까지 공개할지 판단의 기반이 됩니다.",d:[["체계",["분류 체계 있음","없음(건별 판단)","모름"]]]},
+  {n:"대외 공개 승인 절차",t:"제품·공급망 정보를 외부에 공개할 때의 사내 승인 절차입니다.",d:[["절차",["정해진 절차 있음","건별로 법무 검토","절차 없음","모름"]]]}
+ ]
+};
+function mkChoice(opts,dim){
+  const c=document.createElement('div');c.className='choice';if(dim)c.dataset.dim=dim;
+  let etc=null;
+  opts.forEach(o=>{
+    const b=document.createElement('button');b.type='button';b.textContent=o;
+    b.onclick=()=>{
+      if(b.classList.contains('on')){b.classList.remove('on');delete c.dataset.value;if(etc)etc.style.display='none';}
+      else{c.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');c.dataset.value=o;
+        if(etc){if(o==='기타'){etc.style.display='block';etc.focus();}else{etc.style.display='none';}}}
+    };
+    c.appendChild(b);
+  });
+  if(opts.includes('기타')){
+    etc=document.createElement('input');etc.type='text';etc.className='etc-input';etc.placeholder='기타 항목을 직접 입력';etc.style.display='none';
+    etc.oninput=()=>{c.dataset.etc=etc.value;};
+    c.appendChild(etc);
+  }
+  return c;
+}
+Object.keys(DATA).forEach(id=>{
+  const box=document.getElementById('dc-'+id);
+  DATA[id].forEach(item=>{
+    const card=document.createElement('div');card.className='dcard';card.dataset.item=item.n;
+    const nm=document.createElement('div');nm.className='dc-name';
+    const sp=document.createElement('span');sp.textContent=item.n;nm.appendChild(sp);
+    if(item.t){const q=document.createElement('button');q.type='button';q.className='qtip';q.textContent='?';q.setAttribute('data-tip',item.t);nm.appendChild(q);}
+    if(item.o)card.dataset.only=item.o.join('|');
+    card.appendChild(nm);
+    item.d.forEach((dm,ix)=>{
+      const row=document.createElement('div');row.className='dc-dim';
+      const lb=document.createElement('span');lb.className='dc-label';lb.textContent=dm[0];row.appendChild(lb);
+      const ch=mkChoice(dm[1], ix===0?'have':'d'+ix);ch.dataset.label=dm[0];
+      row.appendChild(ch);card.appendChild(row);
+    });
+    box.appendChild(card);
+  });
+});
+(function(){
+  const DEPT_LIST=['소싱','기획(MD)','물류','IT','보안','경영관리(ESG)'];
+  const c=document.getElementById('f-dept');
+  const etc=document.getElementById('f-dept-etc');
+  DEPT_LIST.forEach(o=>{
+    const b=document.createElement('button');b.type='button';b.textContent=o;
+    b.onclick=()=>{
+      c.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');c.dataset.value=o;
+      if(o==='기타'){etc.style.display='block';etc.focus();}else{etc.style.display='none';etc.value='';}
+      var sw=document.getElementById('scale-wrap');
+      if(sw){
+        if(SCALE_DEPTS.indexOf(o)>-1){sw.style.display='block';}
+        else{
+          sw.style.display='none';
+          sw.querySelectorAll('.choice').forEach(function(g){delete g.dataset.value;delete g.dataset.etc;g.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});var ei=g.querySelector('.etc-input');if(ei){ei.style.display='none';ei.value='';}});
+        }
+      }
+    };
+    c.appendChild(b);
+  });
+})();
+
+const LK_TXT=['전혀\n아님','아님','보통','그러함','매우\n그러함'];
+document.querySelectorAll('.likert').forEach(div=>{
+  const qId=div.parentElement.dataset.q||'lk'+Math.random();
+  for(let i=1;i<=5;i++){
+    const wrap=document.createElement('div');wrap.className='lk';
+    const inp=document.createElement('input');inp.type='radio';inp.name=qId;inp.id=qId+'_'+i;inp.value=i;
+    const lbl=document.createElement('label');lbl.htmlFor=qId+'_'+i;
+    lbl.innerHTML='<span class="lk-num">'+i+'</span><span class="lk-txt">'+LK_TXT[i-1].replace('\n','<br>')+'</span>';
+    wrap.appendChild(inp);wrap.appendChild(lbl);
+    div.appendChild(wrap);
+  }
+});
+
+const DEPTS=['소싱','MD','QC','생산관리','디자인','IT','법무','정보보안','물류','마케팅','경영관리(ESG)'];
+const COMM_FREQ=['매일','주 2~3회','주 1회','월 1~2회'];
+(function(){
+  const box=document.getElementById('comm-dept');
+  DEPTS.forEach(d=>{
+    const row=document.createElement('div');row.className='comm-row';
+    const nm=document.createElement('span');nm.className='comm-name';nm.textContent=d;row.appendChild(nm);
+    const c=mkChoice(COMM_FREQ,null);c.dataset.dept=d;
+    row.appendChild(c);
+    box.appendChild(row);
+  });
+})();
+
+function deptDisplay(){
+  const v=document.getElementById('f-dept').dataset.value||'';
+  if(v==='기타'){const e=(document.getElementById('f-dept-etc').value||'').trim();return e||'기타';}
+  return v;
+}
+function routeUser(){
+  const deptKey=document.getElementById('f-dept').dataset.value||'';
+  const name=document.getElementById('f-name').value;
+  if(!deptKey){showToast('소속 부서를 선택해 주세요');return}
+  if(deptKey==='기타'&&!(document.getElementById('f-dept-etc').value||'').trim()){showToast('기타 부서명을 입력해 주세요');return}
+  if(!name){showToast('직급/성명을 입력해 주세요');return}
+  const dept=deptDisplay();
+  userDept=dept;
+  const relevant=DEPT_RELEVANT[deptKey]||[];
+  relevantKeys=new Set([...relevant,...COMMON_KEYS]);
+
+  document.getElementById('route-greeting').textContent=name+'님, 환영합니다';
+  document.getElementById('route-subtitle').textContent=dept+' 부서 담당자께 권장하는 항목입니다';
+
+  const list=document.getElementById('route-list');
+  list.innerHTML='';
+  let num=1;
+  ALL_KEYS.forEach(k=>{
+    if(relevantKeys.has(k)){
+      const item=document.createElement('div');
+      item.className='route-item';
+      const isCommon=COMMON_KEYS.includes(k);
+      item.innerHTML='<div class="num">'+num+++'</div><div class="txt">'+KEY_NAMES[k]+'</div>'+(isCommon?'<div class="tag" style="background:var(--blue-light);color:var(--blue)">공통</div>':'<div class="tag">담당</div>');
+      list.appendChild(item);
+    }
+  });
+
+  ALL_KEYS.forEach(k=>{
+    const sec=document.querySelector('[data-key="'+k+'"]');
+    if(!sec)return;
+    const isCommon=COMMON_KEYS.includes(k);
+    const isRelevant=relevantKeys.has(k);
+    const badge=sec.querySelector('.rel-badge');
+    const skipCard=document.getElementById('skip-'+k);
+    if(badge && !isCommon){
+      if(isRelevant){
+        badge.className='rel-badge rel-mine';
+        badge.textContent=dept+' 담당 영역';
+        if(skipCard)skipCard.style.display='none';
+      }else{
+        badge.className='rel-badge rel-other';
+        badge.textContent='주 응답: '+sec.dataset.owners;
+        if(skipCard)skipCard.style.display='flex';
+      }
+    }
+  });
+
+  document.querySelectorAll('.dcard').forEach(card=>{
+    const only=card.dataset.only;
+    card.style.display = (only && only.split('|').indexOf(deptKey)===-1) ? 'none' : '';
+  });
+
+  goTo(2);
+}
+
+function startSurvey(){let s=3;while(s<=TOTAL){if(stepRelevant(s)){goTo(s);return}s++}}
+function stepRelevant(st){
+  const sec=document.querySelector('[data-step="'+st+'"]');
+  if(!sec)return false;
+  const key=sec.dataset.key;
+  if(!key)return true;
+  if(sec.dataset.common==='true')return true;
+  return relevantKeys.has(key);
+}
+function nextSection(){let s=cur+1;while(s<=TOTAL){if(s===19){buildSummary();return goTo(19)}if(!stepRelevant(s)){s++;continue}goTo(s);return}}
+function prevSection(){let s=cur-1;while(s>=1){if(!stepRelevant(s)){s--;continue}goTo(s);return}}
+function skipSection(){nextSection()}
+
+function goTo(step){
+  if(step<1||step>TOTAL)return;
+  document.querySelectorAll('.section').forEach(s=>{s.classList.add('hidden');s.style.animation='none'});
+  const t=document.querySelector('[data-step="'+step+'"]');
+  if(t){t.classList.remove('hidden');t.style.animation='none';t.offsetHeight;t.style.animation='fadeUp .4s ease forwards'}
+  cur=step;updateProgress();
+  window.scrollTo({top:0,behavior:'smooth'});
+  // (제출 완료 메시지는 submitSurvey()에서 처리)
+}
+function updateProgress(){
+  const pct=Math.round(((cur-1)/(TOTAL-1))*100);
+  document.getElementById('progressFill').style.width=pct+'%';
+  document.getElementById('progressPct').textContent=pct+'%';
+  const sec=document.querySelector('[data-step="'+cur+'"]');
+  const title=sec?.querySelector('.section-title')?.textContent||'';
+  document.getElementById('progressLabel').textContent=title.length>20?title.substring(0,20)+'…':title;
+}
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3000)}
+function getChecked(s){return Array.from(document.querySelectorAll(s+':checked')).map(el=>el.value)}
+function getRadio(name){const el=document.querySelector('input[name="'+name+'"]:checked');return el?el.value:'—'}
+
+function buildSummary(){
+  const dept=deptDisplay()||'—';
+  const name=document.getElementById('f-name').value||'—';
+  const involve=getRadio('involve');
+  const access=[];
+  document.querySelectorAll('#comm-dept .choice').forEach(c=>{
+    if(c.dataset.value){access.push(c.dataset.dept+'('+c.dataset.value+')')}
+  });
+
+  let totalItems=0,answeredItems=0,sectionsAnswered=0;
+  ['b1','b2','b3','b4','b5','b6','b7','b9','b10'].forEach(id=>{
+    let hasAny=false;
+    document.querySelectorAll('#dc-'+id+' .dcard').forEach(card=>{
+      if(card.style.display==='none')return;
+      totalItems++;
+      const have=card.querySelector('.choice[data-dim="have"]').dataset.value;
+      if(have){answeredItems++;hasAny=true}
+    });
+    if(hasAny)sectionsAnswered++;
+  });
+
+  document.getElementById('summary-stats').innerHTML='<div class="sum-stat-item"><div class="sum-stat-num">'+sectionsAnswered+'</div><div class="sum-stat-label">응답 섹션</div></div><div class="sum-stat-item"><div class="sum-stat-num">'+answeredItems+'</div><div class="sum-stat-label">응답 항목</div></div><div class="sum-stat-item"><div class="sum-stat-num">'+dept+'</div><div class="sum-stat-label">소속</div></div>';
+
+  var scaleRow='';
+  (function(){var sw=document.getElementById('scale-wrap');
+    if(sw&&sw.style.display!=='none'){
+      var sc=document.getElementById('f-scale');var scv=sc.dataset.value||'—';
+      if(scv==='기타(직접 입력)')scv=sc.dataset.etc?(sc.dataset.etc+'개'):'기타(미입력)';
+      var eu=document.getElementById('f-euratio').dataset.value||'—';
+      scaleRow='<div class="sum-row"><span class="sk">시즌 스타일 수 / EU 비중</span><span class="sv">'+scv+' / '+eu+'</span></div>';
+    }})();
+  let html='<div class="sum-card"><div class="sum-card-title">A. 응답자 정보</div><div class="sum-row"><span class="sk">소속 / 성명</span><span class="sv">'+dept+' / '+name+'</span></div><div class="sum-row"><span class="sk">관여도</span><span class="sv">'+involve+'</span></div><div class="sum-row"><span class="sk">소통 부서</span><span class="sv">'+(access.length?access.join(', '):'—')+'</span></div>'+scaleRow+'</div>';
+
+  const tblNames={b1:'B1. 제품 식별',b2:'B2. 소재',b3:'B3. 공급망',b4:'B4. 케어·시험·인증',b5:'B5. 환경·포장',b6:'B6. 수출국 라벨 규정',b7:'B7. 협력사 관리',b9:'B9. 수출·통관',b10:'B10. 정보보안·개인정보'};
+  const tblSteps={b1:3,b2:4,b3:5,b4:6,b5:7,b6:8,b7:9,b9:11,b10:12};
+  ['b1','b2','b3','b4','b5','b6','b7','b9','b10'].forEach(id=>{
+    const rows=[];
+    document.querySelectorAll('#dc-'+id+' .dcard').forEach(card=>{
+      if(card.style.display==='none')return;
+      const have=card.querySelector('.choice[data-dim="have"]').dataset.value;
+      if(have)rows.push({name:card.dataset.item,have});
+    });
+    if(rows.length===0)return;
+    html+='<div class="sum-card"><div class="sum-card-title">'+tblNames[id]+'</div>';
+    rows.forEach(r=>{html+='<div class="sum-row"><span class="sk">'+r.name+'</span><span class="sv">'+r.have+'</span></div>'});
+    html+='</div>';
+  });
+
+  function avgLk(p){const m=document.querySelectorAll('input[type="radio"][name^="'+p+'"]:checked');if(m.length===0)return null;let s=0;m.forEach(x=>s+=parseInt(x.value));return (s/m.length).toFixed(1)}
+  [['c','C. 데이터 거버넌스',13,'gov'],['d','D. 공급망 가시성',14,'sc'],['e','E. 프로세스 성숙도',15,'pr']].forEach(([k,title,step,pfx])=>{
+    const score=avgLk(pfx);
+    if(!score)return;
+    html+='<div class="sum-card"><div class="sum-card-title">'+title+'</div><div class="sum-row"><span class="sk">평균 점수</span><span class="sv">'+score+' / 5.0</span></div></div>';
+  });
+
+  const riskEl=document.querySelector('input[name="risk"]:checked');
+  const qwEl=document.querySelector('input[name="qw"]:checked');
+  html+='<div class="sum-card"><div class="sum-card-title">G. 위험 인식</div><div class="sum-row"><span class="sk">최대 위험</span><span class="sv">'+(riskEl?riskEl.nextElementSibling.textContent:'—')+'</span></div><div class="sum-row"><span class="sk">Quick Win</span><span class="sv">'+(qwEl?qwEl.nextElementSibling.textContent:'—')+'</span></div><div class="sum-row"><span class="sk">바이어 데이터 요구</span><span class="sv">'+getRadio('buyer')+'</span></div>'+((document.getElementById('f-etcopinion')&&document.getElementById('f-etcopinion').value.trim())?'<div class="sum-row"><span class="sk">기타 의견</span><span class="sv">'+document.getElementById('f-etcopinion').value.trim().substring(0,60)+'</span></div>':'')+'</div>';
+
+  document.getElementById('summary-content').innerHTML=html;
+}
+
+function collectData(){
+  const g=id=>{const e=document.getElementById(id);return e&&e.value?e.value:'—'};
+  const dept=deptDisplay()||'—';
+  const name=g('f-name');
+  const access=[];
+  document.querySelectorAll('#comm-dept .choice').forEach(c=>{if(c.dataset.value)access.push(c.dataset.dept+'('+c.dataset.value+')')});
+  const L=[];
+  L.push('JUUN.J DPP Readiness 진단 응답');
+  L.push('삼성물산 패션부문 × CARE ID · CARE ID DPP Readiness Program Ver 1.2');
+  L.push('작성일: '+new Date().toLocaleString('ko-KR'));
+  L.push('========================================');
+  L.push('');
+  L.push('[A. 응답자 정보]');
+  L.push('· 소속 부서: '+dept);
+  L.push('· 직급/성명: '+name);
+  L.push('· 관여도: '+getRadio('involve'));
+  L.push('· 담당 업무: '+g('f-task'));
+  L.push('· 소통 부서: '+(access.length?access.join(', '):'—'));
+  (function(){var sw=document.getElementById('scale-wrap');
+    if(sw&&sw.style.display!=='none'){
+      var sc=document.getElementById('f-scale');var scv=sc.dataset.value||'—';
+      if(scv==='기타(직접 입력)')scv=sc.dataset.etc?(sc.dataset.etc+'개'):'기타(미입력)';
+      L.push('· 시즌당 SKU 수(컬러 단위): '+scv);
+      L.push('· EU 수출 비중: '+(document.getElementById('f-euratio').dataset.value||'—'));
+    }})();
+  const own=(document.getElementById('f-owners').value||'').trim();
+  if(own)L.push('· 데이터 담당자 메모: '+own);
+  const bNames={b1:'B1. 제품 식별',b2:'B2. 소재 조성',b3:'B3. 공급망',b4:'B4. 케어·시험·인증',b5:'B5. 환경·포장',b6:'B6. 수출국 라벨 규정',b7:'B7. 협력사 관리',b9:'B9. 수출·통관',b10:'B10. 정보보안·개인정보'};
+  ['b1','b2','b3','b4','b5','b6','b7','b9','b10'].forEach(id=>{
+    const lines=[];
+    document.querySelectorAll('#dc-'+id+' .dcard').forEach(card=>{
+      if(card.style.display==='none')return;
+      const parts=[];
+      card.querySelectorAll('.choice').forEach(gc=>{
+        let val=gc.dataset.value;if(!val)return;
+        if(val==='기타'&&gc.dataset.etc&&gc.dataset.etc.trim())val='기타('+gc.dataset.etc.trim()+')';
+        parts.push((gc.dataset.label||'')+': '+val);
+      });
+      if(parts.length)lines.push('  · '+card.dataset.item+'  →  '+parts.join(' / '));
+    });
+    if(lines.length){L.push('');L.push('['+bNames[id]+']');lines.forEach(x=>L.push(x));}
+  });
+  function avgLk(p){const m=document.querySelectorAll('input[type="radio"][name^="'+p+'"]:checked');if(!m.length)return null;let s=0;m.forEach(x=>s+=parseInt(x.value));return (s/m.length).toFixed(1)}
+  const lkArr=[['gov','C. 데이터 거버넌스'],['sc','D. 공급망 가시성'],['pr','E. 프로세스 성숙도']];
+  const lkLines=[];
+  lkArr.forEach(([p,t])=>{const s=avgLk(p);if(s)lkLines.push('  · '+t+': '+s+' / 5.0')});
+  if(lkLines.length){L.push('');L.push('[진단 점수 (5점 척도)]');lkLines.forEach(x=>L.push(x));}
+  const riskEl=document.querySelector('input[name="risk"]:checked');
+  const qwEl=document.querySelector('input[name="qw"]:checked');
+  L.push('');L.push('[G. 위험 인식 · 우선순위]');
+  L.push('· 최대 위험: '+(riskEl?riskEl.nextElementSibling.textContent:'—'));
+  L.push('· Quick Win: '+(qwEl?qwEl.nextElementSibling.textContent:'—'));
+  L.push('· 바이어 데이터 요구: '+getRadio('buyer'));
+  (function(){var t1=document.getElementById('f-t1count');if(t1&&t1.value){L.push('');L.push('[D. 공급망 가시성 — 보충]');L.push('· 봉제(Tier 1) 협력사 수: '+t1.value+'개사');}})();
+  (function(){var op=document.getElementById('f-etcopinion');if(op&&op.value.trim()){L.push('');L.push('[기타 의견]');L.push(op.value.trim());}})();
+  L.push('');
+  L.push('========================================');
+  L.push('담당 부서: CARE ID R&D 부서');
+  L.push('rnd@careid.center');
+  return {text:L.join('\n'),dept,name};
+}
+
+// ── GAS 전송용 helpers ──────────────────────────────────────────
+function valId(id){var e=document.getElementById(id);return e&&e.value?e.value.trim():'';}
+function getRadioV(name){var el=document.querySelector('input[name="'+name+'"]:checked');return el?el.value:'';}
+function getRadioLabel(name){var el=document.querySelector('input[name="'+name+'"]:checked');return el&&el.nextElementSibling?el.nextElementSibling.textContent:'';}
+function avgLkStr(p){var m=document.querySelectorAll('input[type="radio"][name^="'+p+'"]:checked');if(!m.length)return '';var s=0;m.forEach(function(x){s+=parseInt(x.value)});return (s/m.length).toFixed(1);}
+
+// 설문 응답을 시트 컬럼용 {section,label,value} 배열로 변환.
+// 부서별로 항상 같은 순서·항목 집합을 내보내야 시트 컬럼이 계속 맞음 (미응답은 빈 값으로 emit).
+function collectItems(){
+  var items=[];
+  function push(section,label,value){items.push({section:section,label:label,value:(value==null?'':String(value))});}
+
+  // A. 응답자 정보 (모든 부서 공통)
+  push('응답자 정보','소속 부서', deptDisplay()||'');
+  push('응답자 정보','직급/성명', valId('f-name'));
+  push('응답자 정보','관여도', getRadioV('involve'));
+  push('응답자 정보','담당 업무', valId('f-task'));
+  var access=[];
+  document.querySelectorAll('#comm-dept .choice').forEach(function(c){if(c.dataset.value)access.push(c.dataset.dept+'('+c.dataset.value+')');});
+  push('응답자 정보','소통 부서', access.join(', '));
+  (function(){var sw=document.getElementById('scale-wrap');
+    if(sw&&sw.style.display!=='none'){
+      var sc=document.getElementById('f-scale');var scv=sc.dataset.value||'';
+      if(scv==='기타(직접 입력)')scv=sc.dataset.etc?(sc.dataset.etc+'개'):'기타(미입력)';
+      push('응답자 정보','시즌당 SKU 수', scv);
+      push('응답자 정보','EU 수출 비중', (document.getElementById('f-euratio').dataset.value||''));
+      push('응답자 정보','데이터 담당자 메모', valId('f-owners'));
+    }})();
+
+  // B1~B10 (담당 부서에 배정된 섹션만 · 표시된 카드의 모든 항목)
+  ['b1','b2','b3','b4','b5','b6','b7','b9','b10'].forEach(function(id){
+    if(!relevantKeys.has(id))return;
+    var section=KEY_NAMES[id]||id;
+    document.querySelectorAll('#dc-'+id+' .dcard').forEach(function(card){
+      if(card.style.display==='none')return;
+      var item=card.dataset.item||'';
+      card.querySelectorAll('.choice').forEach(function(gc){
+        var dim=gc.dataset.label||'';
+        var val=gc.dataset.value||'';
+        if(val==='기타'&&gc.dataset.etc&&gc.dataset.etc.trim())val='기타('+gc.dataset.etc.trim()+')';
+        push(section, item+' > '+dim, val);
+      });
+    });
+  });
+
+  // C/D/E 진단 점수 (배정 섹션만)
+  [['c','데이터 거버넌스','gov'],['d','공급망 가시성','sc'],['e','프로세스 성숙도','pr']].forEach(function(t){
+    if(!relevantKeys.has(t[0]))return;
+    push('진단 점수', t[1]+' > 평균(5점)', avgLkStr(t[2]));
+  });
+  if(relevantKeys.has('d')) push('진단 점수','공급망 가시성 > 봉제(Tier1) 협력사 수', valId('f-t1count'));
+
+  // G. 위험 인식 (모든 부서 공통)
+  push('위험·우선순위','ESPR 영향 인식(5점)', getRadioV('rk1'));
+  push('위험·우선순위','최대 위험', getRadioLabel('risk'));
+  push('위험·우선순위','Quick Win', getRadioLabel('qw'));
+  push('위험·우선순위','바이어 데이터 요구', getRadioV('buyer'));
+  push('위험·우선순위','기타 의견', valId('f-etcopinion'));
+  return items;
+}
+
+var SUBMITTING=false;
+async function submitSurvey(){
+  if(SUBMITTING)return;
+  var btn=document.querySelector('.btn-submit');
+  var payload={action:'submit', dept:deptDisplay(),
+    contact:{name:valId('f-name'), involve:getRadioV('involve'), task:valId('f-task')},
+    items:collectItems(), submittedAt:new Date().toISOString()};
+  SUBMITTING=true;
+  if(btn){btn.disabled=true;btn.textContent='제출 중…';}
+  try{
+    var r=await postJSON(payload);
+    if(r&&r.ok){goTo(20);showToast('제출되었습니다. 감사합니다');}
+    else{throw new Error('server');}
+  }catch(e){
+    // 전송 실패 시 데이터 유실 방지 — 결과 파일을 자동 다운로드하고 재시도 안내
+    try{downloadResults();}catch(_){}
+    showToast('전송 실패 — 방금 받은 파일을 rnd@careid.center로 보내주시거나 다시 제출해 주세요');
+  }finally{
+    SUBMITTING=false;
+    if(btn){btn.disabled=false;btn.textContent='최종 제출';}
+  }
+}
+
+function downloadResults(){
+  const d=collectData();
+  const blob=new Blob(['\ufeff'+d.text],{type:'text/plain;charset=utf-8'});
+  const url=URL.createObjectURL(blob);
+  const safe=s=>(s||'').replace(/[\\/:*?"<>|]/g,'').replace(/\s+/g,'');
+  const a=document.createElement('a');a.href=url;a.download='JUUNJ_DPP진단_'+safe(d.dept)+'_'+safe(d.name)+'.txt';
+  document.body.appendChild(a);a.click();document.body.removeChild(a);
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+  showToast('설문 결과를 다운로드했습니다');
+}
+function systemsList(){
+  const arr=getChecked('input[id^="sys"]');
+  const i=arr.indexOf('기타');
+  if(i>-1){const t=(document.getElementById('sys-etc').value||'').trim();if(t)arr[i]='기타('+t+')';}
+  return arr;
+}
+function restartSurvey(){
+  document.querySelectorAll('.choice').forEach(c=>{delete c.dataset.value;delete c.dataset.etc;c.querySelectorAll('button').forEach(b=>b.classList.remove('on'));const e=c.querySelector('.etc-input');if(e)e.style.display='none';});
+  document.querySelectorAll('input[type="radio"],input[type="checkbox"]').forEach(i=>{i.checked=false});
+  document.querySelectorAll('input[type="text"],textarea').forEach(i=>{i.value=''});
+  const de=document.getElementById('f-dept-etc');if(de)de.style.display='none';
+  const sw=document.getElementById('scale-wrap');if(sw)sw.style.display='none';
+  document.querySelectorAll('.dcard').forEach(function(c){c.style.display='';});
+  const se=document.getElementById('sys-etc');if(se)se.style.display='none';
+  userDept='';relevantKeys=new Set();
+  window.scrollTo(0,0);
+  goTo(1);
+  showToast('처음으로 돌아갑니다');
+}
+
+(function(){var s6=document.getElementById('sys6'),se=document.getElementById('sys-etc');if(s6&&se)s6.addEventListener('change',function(){se.style.display=s6.checked?'block':'none';if(!s6.checked)se.value='';});})();
+(function(){
+  var c=document.getElementById('f-scale');
+  if(c){
+    var etc=document.createElement('input');etc.type='text';etc.className='etc-input';etc.setAttribute('inputmode','numeric');etc.placeholder='SKU 수를 숫자로만 입력 (예: 250)';etc.style.display='none';
+    etc.oninput=function(){this.value=this.value.replace(/[^0-9]/g,'');c.dataset.etc=this.value;};
+    ['100개 미만','100~300개','300~500개','500개 이상','기타(직접 입력)'].forEach(function(o){
+      var b=document.createElement('button');b.type='button';b.textContent=o;
+      b.onclick=function(){
+        if(b.classList.contains('on')){b.classList.remove('on');delete c.dataset.value;etc.style.display='none';etc.value='';delete c.dataset.etc;}
+        else{c.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');c.dataset.value=o;
+          if(o==='기타(직접 입력)'){etc.style.display='block';etc.focus();}else{etc.style.display='none';etc.value='';delete c.dataset.etc;}}
+      };
+      c.appendChild(b);
+    });
+    c.appendChild(etc);
+  }
+  var e=document.getElementById('f-euratio');
+  if(e){['대부분','절반 이상','일부','10% 미만','없음·모름'].forEach(function(o){
+    var b=document.createElement('button');b.type='button';b.textContent=o;
+    b.onclick=function(){if(b.classList.contains('on')){b.classList.remove('on');delete e.dataset.value;}else{e.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');e.dataset.value=o;}};
+    e.appendChild(b);
+  });}
+})();
+function toggleMap(show){
+  var m=document.getElementById('map-view');
+  if(!m)return;
+  if(show){renderMap();m.style.display='block';document.body.style.overflow='hidden';}
+  else{m.style.display='none';document.body.style.overflow='';}
+}
+function renderMap(){
+  var box=document.getElementById('map-table');if(!box)return;
+  var cols=ALL_KEYS;
+  var h='<table style="border-collapse:collapse;width:100%;font-size:12px;min-width:760px">';
+  h+='<thead><tr><th style="text-align:left;padding:8px 10px;border-bottom:2px solid var(--gray-200);background:var(--gray-50);position:sticky;left:0">부서</th>';
+  cols.forEach(function(k){
+    var cnt=(typeof DATA!=='undefined'&&DATA[k])?('<div style="font-weight:600;color:var(--gray-400);font-size:10px">'+DATA[k].length+'문항</div>'):'';
+    h+='<th style="padding:8px 6px;border-bottom:2px solid var(--gray-200);background:var(--gray-50);font-size:11px;white-space:nowrap">'+KEY_NAMES[k]+cnt+'</th>';
+  });
+  h+='</tr></thead><tbody>';
+  Object.keys(DEPT_RELEVANT).forEach(function(dep){
+    h+='<tr><td style="padding:8px 10px;border-bottom:1px solid var(--gray-100);font-weight:700;white-space:nowrap;background:#fff;position:sticky;left:0">'+dep+(SCALE_DEPTS.indexOf(dep)>-1?' <span style="font-size:9.5px;color:var(--blue);font-weight:800">+규모문항</span>':'')+'</td>';
+    cols.forEach(function(k){
+      var mark='';
+      if(COMMON_KEYS.indexOf(k)>-1)mark='<span style="color:var(--gray-400);font-weight:800">★</span>';
+      else if((DEPT_RELEVANT[dep]||[]).indexOf(k)>-1)mark='<span style="color:var(--blue);font-weight:800">●</span>';
+      h+='<td style="padding:8px 6px;border-bottom:1px solid var(--gray-100);text-align:center">'+mark+'</td>';
+    });
+    h+='</tr>';
+  });
+  h+='</tbody></table>';
+  box.innerHTML=h;
+}
+(function(){
+  [['f-sap',['MM (자재)','SD (영업/유통)','PP (생산계획)','FI/CO (재무·원가)','QM (품질)','모름·해당 없음']],
+   ['f-plm',['Tech Pack','BOM','라이브러리','코스팅','소싱','모름·해당 없음']]].forEach(function(cfg){
+    var c=document.getElementById(cfg[0]);if(!c)return;
+    var NA='모름·해당 없음';
+    function sync(){
+      var arr=[];c.querySelectorAll('button.on').forEach(function(b){arr.push(b.textContent)});
+      if(arr.length)c.dataset.value=arr.join(', ');else delete c.dataset.value;
+    }
+    cfg[1].forEach(function(o){
+      var b=document.createElement('button');b.type='button';b.textContent=o;
+      b.onclick=function(){
+        if(o===NA){
+          if(b.classList.contains('on')){b.classList.remove('on');}
+          else{c.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');}
+        }else{
+          b.classList.toggle('on');
+          c.querySelectorAll('button').forEach(function(x){if(x.textContent===NA)x.classList.remove('on')});
+        }
+        sync();
+      };
+      c.appendChild(b);
+    });
+  });
+})();
+document.addEventListener('click',function(e){
+  var q=e.target.closest('.qtip');
+  document.querySelectorAll('.qtip.on').forEach(function(x){if(x!==q)x.classList.remove('on')});
+  if(q){q.classList.toggle('on');e.preventDefault();}
+});
+updateProgress();
+</script>
+</body>
+</html>
